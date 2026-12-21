@@ -1,0 +1,76 @@
+{
+   "siteName": "צפנת דוכן – יועצת מס",
+   "ogImagePath": "/images/og-image.jpg",
+   "ogImageAlt": "צפנת דוכן – יועצת מס ומנהלת חשבונות בירושלים",
+   "privacyFile": "privacy.html",
+   "studioUrl": "https://yehonatan-developer.vercel.app/#/home",
+   "stylesheetsBeforePage": ["base.css", "layout.css", "hero.css"],
+   "stylesheetsAfterPage": ["accessibility.css", "studio-signature.css"],
+   "blockingScripts": ["accessibility-settings.js"],
+   "scripts": ["accessibility-settings.js", "site-config.js", "analytics.js", "consent.js", "nav.js", "accessibility-markup.js", "accessibility-options.js", "accessibility-statement.js", "privacy-dialog.js", "studio-signature.js"],
+   "menu": [
+      { "href": "index.html", "label": "דף הבית" },
+      { "href": "services.html", "label": "שירותי הנה״ח" },
+      { "href": "faq.html", "label": "שאלות ותשובות" },
+      { "href": "contact.html", "label": "יצירת קשר" }
+   ],
+   "pages": [
+      {
+         "file": "index.html",
+         "title": "צפנת דוכן – יועצת מס ומנהלת חשבונות בירושלים",
+         "description": "הנהלת חשבונות לחברות, עוסקים מורשים ופטורים. אישי, מקצועי, דיגיטלי – מכל מקום בארץ. פתיחת תיקים חינם.",
+         "canonicalPath": "/",
+         "menuHref": "index.html",
+         "pageStylesheets": ["home.css"],
+         "pageScripts": ["testimonials.js"],
+         "hasStructuredData": true
+      },
+      {
+         "file": "services.html",
+         "title": "הנהלת חשבונות לחברות, עוסק מורשה ועוסק פטור | צפנת דוכן",
+         "description": "ליווי מקצועי בהנהלת חשבונות לכל סוג עסק: חברה, עוסק מורשה ועוסק פטור. ניסיון של מעל 20 שנה.",
+         "canonicalPath": "/services",
+         "menuHref": "services.html",
+         "pageStylesheets": ["services.css"],
+         "pageScripts": ["services.js"]
+      },
+      {
+         "file": "contact.html",
+         "title": "פתיחת תיקים חינם – מס הכנסה, מע״מ וביטוח לאומי | צפנת דוכן",
+         "description": "פתיחת תיקים חינם ללקוחות חדשים. השאירו פרטים – הצעת מחיר ללא התחייבות ומענה מהיר תוך 24 שעות.",
+         "canonicalPath": "/contact",
+         "menuHref": "contact.html",
+         "pageStylesheets": ["contact.css"],
+         "pageScripts": ["contact-form.js", "contact-form-fit.js"]
+      },
+      {
+         "file": "faq.html",
+         "title": "שאלות נפוצות: עוסק פטור, עוסק מורשה ודוחות | צפנת דוכן",
+         "description": "מה ההבדל בין עוסק פטור לעוסק מורשה, איך מתנהל השירות מרחוק, ועוד.",
+         "canonicalPath": "/faq",
+         "menuHref": "faq.html",
+         "pageStylesheets": ["faq.css"],
+         "pageScripts": ["faq.js"]
+      },
+      {
+         "file": "privacy.html",
+         "title": "מדיניות פרטיות | צפנת דוכן",
+         "description": "איזה מידע נאסף בטופס יצירת הקשר, למה הוא משמש והיכן נשמר. מדיניות הפרטיות של צפנת דוכן, יועצת מס בירושלים.",
+         "canonicalPath": "/privacy",
+         "menuHref": null,
+         "pageStylesheets": ["privacy.css"],
+         "pageScripts": []
+      },
+      {
+         "file": "404.html",
+         "title": "העמוד לא נמצא | צפנת דוכן",
+         "description": "העמוד שחיפשתם לא נמצא. אפשר לחזור לדף הבית של צפנת דוכן, יועצת מס ומנהלת חשבונות בירושלים.",
+         "canonicalPath": null,
+         "menuHref": null,
+         "pageStylesheets": ["privacy.css"],
+         "pageScripts": [],
+         "isNoindex": true,
+         "hasRootRelativeLinks": true
+      }
+   ]
+}

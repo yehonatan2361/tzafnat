@@ -1,0 +1,411 @@
+.a11y-button {
+   grid-column: 1;
+   grid-row: 1;
+   justify-self: start;
+   display: grid;
+   place-items: center;
+   width: var(--tap-size);
+   height: var(--tap-size);
+   padding: 0;
+   border: 0;
+   border-radius: 50%;
+   background: var(--page-background);
+   color: var(--heading);
+   box-shadow: var(--shadow-button);
+   transition: transform .15s;
+}
+
+.a11y-button svg {
+   width: 1.75rem;
+   height: 1.75rem;
+   fill: currentColor;
+   stroke: none;
+}
+
+.a11y-button:hover,
+.a11y-button[aria-expanded="true"] {
+   transform: scale(1.06);
+}
+
+.a11y-panel {
+   position: fixed;
+   top: calc(var(--header-height) + .5rem);
+   inset-inline-start: max(4vw, .875rem);
+   z-index: var(--z-panel);
+   display: flex;
+   flex-direction: column;
+   width: min(21.25rem, 100vw - 1.5rem);
+   max-height: calc(100dvh - var(--header-height) - var(--contact-bar-height) - 1rem);
+   overflow: hidden;
+   border-radius: .875rem;
+   background: var(--page-background);
+   color: var(--text);
+   box-shadow: var(--shadow-panel);
+   transform-origin: top right;
+   animation: panel-open .18s ease;
+}
+
+@keyframes panel-open {
+   from {
+      opacity: 0;
+      transform: translateY(-.5rem) scale(.97);
+   }
+}
+
+@media (max-width: 480px) {
+   .a11y-panel {
+      inset-inline-start: .75rem;
+   }
+}
+
+.panel-head {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: .625rem;
+   padding: .875rem 1rem;
+   background: var(--action-background);
+   color: var(--action-text);
+}
+
+.panel-head h2 {
+   display: flex;
+   align-items: center;
+   gap: .625rem;
+   color: inherit;
+   font-size: 1.3125rem;
+}
+
+.panel-head h2 svg {
+   width: 1.625rem;
+   height: 1.625rem;
+   fill: currentColor;
+   stroke: none;
+}
+
+.close {
+   width: var(--tap-size);
+   height: var(--tap-size);
+   display: grid;
+   place-items: center;
+   border: 0;
+   border-radius: var(--radius-sm);
+   background: var(--overlay-open);
+   color: inherit;
+}
+
+.close svg {
+   width: 1.125rem;
+   height: 1.125rem;
+}
+
+.a11y-options {
+   min-height: 0;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   align-content: start;
+   gap: .5rem;
+   padding: .75rem;
+   overflow-y: auto;
+}
+
+.text-size {
+   display: grid;
+   grid-column: 1 / -1;
+   grid-template-columns: 3rem 1fr 3rem;
+   align-items: center;
+   gap: .5rem;
+   padding: .5rem;
+   border: var(--border-width) solid var(--surface-border);
+   border-radius: var(--radius-md);
+}
+
+.text-size span {
+   font-weight: 600;
+   text-align: center;
+}
+
+.text-size b {
+   font-weight: inherit;
+}
+
+.text-size button {
+   height: var(--tap-size);
+   border: 0;
+   border-radius: var(--radius-sm);
+   background: var(--surface);
+   font: 700 1.25rem var(--font-heading);
+}
+
+.a11y-options [data-option] {
+   display: grid;
+   justify-items: center;
+   align-content: center;
+   gap: .3125rem;
+   min-height: 4.5rem;
+   padding: .5rem .25rem;
+   border: var(--border-width) solid var(--surface-border);
+   border-radius: var(--radius-md);
+   background: var(--page-background);
+   font: 600 .8125rem/1.25 var(--font-body);
+   text-align: center;
+}
+
+.a11y-options [data-option] svg {
+   width: 1.625rem;
+   height: 1.625rem;
+   color: var(--heading);
+}
+
+.a11y-options [aria-pressed="true"] {
+   border-color: var(--pressed-ring);
+   background: var(--surface);
+   box-shadow: inset 0 0 0 2px var(--pressed-ring);
+}
+
+.panel-foot {
+   display: grid;
+   gap: .5rem;
+   padding: .75rem .875rem 1.125rem;
+   border-top: 1px solid var(--surface-border);
+}
+
+.reset {
+   min-height: 2.875rem;
+   border: 0;
+   border-radius: var(--radius-sm);
+   background: var(--ink-background);
+   color: var(--ink-text);
+   font: 600 1rem var(--font-body);
+}
+
+.panel-foot .text-link {
+   min-height: 2.5rem;
+   margin: 0;
+   padding: 0;
+   color: var(--heading);
+   font: 600 1rem var(--font-body);
+}
+
+.statement {
+   position: fixed;
+   inset: var(--header-height) 0 0;
+   z-index: var(--z-statement);
+   display: grid;
+   place-items: center;
+   padding: clamp(.625rem, 3vw, 1.75rem);
+}
+
+.statement-box {
+   width: min(53.75rem, 100%);
+   height: 100%;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   border: 1px solid var(--surface-border);
+   border-radius: var(--radius-xl);
+   background: var(--page-background);
+   box-shadow: var(--shadow-dialog);
+}
+
+.statement-head {
+   position: relative;
+   flex: none;
+   padding: 1rem 3.5rem;
+   background: var(--bar-background);
+   color: var(--bar-text);
+   text-align: center;
+}
+
+.statement-head h2 {
+   color: inherit;
+   font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.statement-head .close {
+   position: absolute;
+   inset-block-start: 50%;
+   inset-inline-end: .625rem;
+   translate: 0 -50%;
+   background: transparent;
+}
+
+.statement-head .close:hover {
+   background: var(--overlay-open);
+}
+
+.statement-body {
+   flex: 1;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+   padding: clamp(1rem, 3vw, 2rem);
+}
+
+.statement-body h3 {
+   margin: 1.375rem 0 .5rem;
+   color: var(--heading);
+   font-size: clamp(1.1875rem, 2.2vw, 1.375rem);
+}
+
+.statement-body :is(p, li) {
+   line-height: 1.7;
+}
+
+.statement-body p {
+   margin-block-end: .625rem;
+}
+
+.statement-body ul {
+   margin: 0;
+   padding-inline-start: 1.375rem;
+}
+
+.statement-body li {
+   margin-block-end: .375rem;
+}
+
+.statement-body .statement-contact {
+   margin-block-end: .625rem;
+   padding: 0;
+   list-style: none;
+}
+
+.statement-body a {
+   color: var(--heading);
+}
+
+.statement-note {
+   color: var(--text-muted);
+   font-size: .875rem;
+}
+
+.statement-state {
+   display: grid;
+   align-content: center;
+   justify-items: center;
+   gap: .75rem;
+   min-block-size: 100%;
+   text-align: center;
+}
+
+.statement-state p {
+   margin: 0;
+   font-size: 1.125rem;
+}
+
+.statement-state a {
+   font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   * {
+      animation: none !important;
+      transition: none !important;
+   }
+}
+
+.a11y-motion * {
+   animation: none !important;
+   transition: none !important;
+}
+
+.a11y-large .promises {
+   flex-direction: column;
+   align-items: center;
+   gap: .2rem;
+}
+
+.a11y-large .legal-note {
+   white-space: normal;
+}
+
+.a11y-large :is(.promises, .legal-note) {
+   font-size: var(--text-md);
+}
+
+.a11y-gray {
+   filter: grayscale(1);
+}
+
+.a11y-links :is(a, button) {
+   text-decoration: underline !important;
+   text-decoration-thickness: .12em;
+   text-underline-offset: .2em;
+}
+
+.a11y-links :is(a, button):not(:focus-visible) {
+   outline: 2px solid var(--accent);
+   outline-offset: 2px;
+}
+
+.a11y-font {
+   --font-heading: Arial, sans-serif;
+   --font-body: Arial, sans-serif;
+   --font-name: Arial, sans-serif;
+   --font-round: Arial, sans-serif;
+}
+
+.a11y-focus :focus {
+   outline: 5px solid var(--focus-outer) !important;
+   outline-offset: 3px;
+   box-shadow: 0 0 0 3px var(--focus-inner) !important;
+}
+
+.a11y-cursor,
+.a11y-cursor * {
+   cursor: var(--cursor-large) !important;
+}
+
+html.a11y-contrast {
+   --page-background: #000;
+   --surface: #000;
+   --surface-border: #FFF;
+   --text: #FFF;
+   --text-muted: #FFF;
+   --heading: #FFEB3B;
+   --link: #FFEB3B;
+   --accent: #FFEB3B;
+   --bar-background: #000;
+   --bar-text: #FFF;
+   --bar-text-soft: #FFF;
+   --field-border: #FFF;
+   --field-error: #FF9A9A;
+   --control-background: #FFEB3B;
+   --control-text: #000;
+   --control-open-background: #FFEB3B;
+   --action-background: #FFEB3B;
+   --action-text: #000;
+   --ink-background: #FFEB3B;
+   --ink-text: #000;
+   --button-background: #FFEB3B;
+   --button-text: #000;
+   --hero-heading-accent: #FFEB3B;
+   --focus-outer: #FFEB3B;
+   --focus-inner: #000;
+   --pressed-ring: #FFEB3B;
+   --tz: none;
+   --triangles: none;
+}
+
+.a11y-contrast .a11y-button {
+   background: var(--accent);
+   color: var(--page-background);
+}
+
+.a11y-contrast :is(.site-header, .contact-bar) {
+   border-block: var(--border-width) solid var(--text);
+}
+
+.a11y-contrast .cookie-banner {
+   border-top-color: var(--text);
+}
+
+.a11y-contrast .about::before,
+.a11y-contrast .about::after {
+   display: none;
+}
+
+.a11y-contrast .ovals a:hover {
+   background: var(--text);
+   color: var(--page-background);
+}

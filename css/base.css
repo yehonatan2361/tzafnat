@@ -1,0 +1,300 @@
+@font-face {
+   font-family: "Assistant";
+   font-style: normal;
+   font-weight: 400 700;
+   font-display: swap;
+   src: url("../fonts/assistant-hebrew.woff2") format("woff2");
+   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+@font-face {
+   font-family: "Assistant";
+   font-style: normal;
+   font-weight: 400 700;
+   font-display: swap;
+   src: url("../fonts/assistant-latin.woff2") format("woff2");
+   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+   font-family: "Rubik";
+   font-style: normal;
+   font-weight: 500 700;
+   font-display: swap;
+   src: url("../fonts/rubik-hebrew.woff2") format("woff2");
+   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+@font-face {
+   font-family: "Rubik";
+   font-style: normal;
+   font-weight: 500 700;
+   font-display: swap;
+   src: url("../fonts/rubik-latin.woff2") format("woff2");
+   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+   font-family: "Frank Ruhl Libre";
+   font-style: normal;
+   font-weight: 700;
+   font-display: swap;
+   src: url("../fonts/frank-ruhl-libre-hebrew.woff2") format("woff2");
+   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+@font-face {
+   font-family: "Frank Ruhl Libre";
+   font-style: normal;
+   font-weight: 700;
+   font-display: swap;
+   src: url("../fonts/frank-ruhl-libre-latin.woff2") format("woff2");
+   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+   font-family: "Varela Round";
+   font-style: normal;
+   font-weight: 400;
+   font-display: swap;
+   src: url("../fonts/varela-round-latin.woff2") format("woff2");
+   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+   --blue: #2479BE;
+   --blue-dark: #1F6AA6;
+   --orange: #F07A12;
+   --white: #FFFFFF;
+   --whatsapp-green: #1DA851;
+   --sky-light: #EEF6FD;
+   --sky: #BFE0FB;
+   --text: #14243B;
+   --red: #D62828;
+   --sky-border: #D3E5F6;
+   --sky-corner: #DCECFB;
+
+   --button-background: #F07A12;
+   --hero-heading-accent: #F07A12;
+   --button-text: var(--white);
+
+   --page-background: var(--white);
+   --surface: var(--sky-light);
+   --surface-border: var(--sky-border);
+   --heading: var(--blue-dark);
+   --link: color-mix(in srgb, var(--blue-dark) 80%, var(--text));
+   --accent: var(--orange);
+   --bar-background: var(--blue);
+   --bar-text: var(--white);
+   --bar-icon: var(--orange);
+   --field-border: var(--sky-border);
+   --text-muted: #4F6380;
+   --bar-text-soft: var(--sky-corner);
+   --field-error: var(--red);
+   --control-background: var(--blue);
+   --control-text: var(--white);
+   --control-open-background: var(--orange);
+   --action-background: var(--blue-dark);
+   --action-text: var(--white);
+   --ink-background: var(--text);
+   --ink-text: var(--white);
+   --focus-outer: var(--text);
+   --focus-inner: var(--white);
+   --pressed-ring: var(--blue-dark);
+   --overlay-soft: color-mix(in srgb, var(--bar-text) 14%, transparent);
+   --overlay-open: color-mix(in srgb, var(--bar-text) 16%, transparent);
+
+   --font-heading: "Rubik", Arial, sans-serif;
+   --font-body: "Assistant", Arial, sans-serif;
+   --font-name: "Frank Ruhl Libre", "Times New Roman", serif;
+   --font-round: "Varela Round", Arial, sans-serif;
+
+   --text-md: 1rem;
+   --text-base: 1.0625rem;
+
+   --space-xs: .35rem;
+   --space-md: .9rem;
+   --page-gutter: calc(2 * max(5vw, 1rem));
+   --section-padding: clamp(2rem, 5vw, 4.5rem);
+   --item-gap: 1rem;
+
+   --radius-xs: 6px;
+   --radius-sm: 8px;
+   --radius-md: 10px;
+   --radius-lg: 12px;
+   --radius-xl: 16px;
+   --radius-2xl: 18px;
+   --radius-pill: 50vw;
+
+   --header-height: 4.25rem;
+   --contact-bar-height: 4.8125rem;
+   --tap-size: 2.75rem;
+   --whatsapp-clearance: 3.75rem;
+   --icon-size: 1.3rem;
+   --border-width: 2px;
+   --focus-width: 3px;
+   --focus-gap: 2px;
+   --content-width: 73.75rem;
+
+   --shadow-bar: 0 2px 14px rgb(0 0 0 / .2);
+   --shadow-bar-bottom: 0 -4px 16px rgb(0 0 0 / .2);
+   --shadow-menu: 0 14px 30px rgb(0 0 0 / .2);
+   --shadow-button: 0 2px 8px rgb(0 0 0 / .2);
+   --shadow-panel: 0 14px 40px rgb(0 0 0 / .33);
+   --shadow-dialog: 0 18px 50px rgb(20 36 59 / .2);
+   --shadow-banner: 0 -6px 20px rgb(20 36 59 / .15);
+
+   --z-whatsapp: 1;
+   --z-contact-bar: 30;
+   --z-cookie-banner: 32;
+   --z-statement: 38;
+   --z-header: 40;
+   --z-panel: 50;
+   --z-skip-link: 60;
+
+   --tz: url("../images/texture-tz.svg");
+   --triangles: url("../images/texture-triangles.svg");
+   --cursor-large: url("../images/cursor-large.svg") 6 3, auto;
+}
+
+@media (min-width: 1080px) {
+   :root {
+      --header-height: 4.5rem;
+   }
+}
+
+@media (max-width: 480px) {
+   :root {
+      --contact-bar-height: 4.5625rem;
+   }
+}
+
+*,
+::before,
+::after {
+   box-sizing: border-box;
+}
+
+[hidden] {
+   display: none !important;
+}
+
+html {
+   scroll-padding-block: calc(var(--header-height) + var(--space-md)) calc(var(--contact-bar-height) + var(--space-md));
+}
+
+body {
+   min-height: 100vh;
+   min-height: 100dvh;
+   display: flex;
+   flex-direction: column;
+   margin: 0;
+   padding: var(--header-height) 0 var(--contact-bar-height);
+   background: var(--page-background);
+   color: var(--text);
+   font: var(--text-base)/1.65 var(--font-body);
+   overflow-wrap: break-word;
+}
+
+body.is-locked {
+   overflow: hidden;
+}
+
+bdi[dir="ltr"] {
+   white-space: nowrap;
+}
+
+main {
+   flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+p {
+   margin: 0;
+}
+
+h1,
+h2,
+h3 {
+   font-family: var(--font-heading);
+   text-align: center;
+   line-height: 1.15;
+   text-wrap: balance;
+}
+
+h2 {
+   color: var(--heading);
+}
+
+a {
+   color: var(--link);
+}
+
+button {
+   font: inherit;
+   color: inherit;
+   cursor: pointer;
+}
+
+svg {
+   width: var(--icon-size);
+   height: var(--icon-size);
+   fill: none;
+   stroke: currentColor;
+   stroke-width: 2;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+   flex: none;
+}
+
+:focus-visible {
+   outline: var(--focus-width) solid var(--focus-outer);
+   outline-offset: var(--focus-gap);
+   box-shadow: 0 0 0 var(--focus-gap) var(--focus-inner);
+}
+
+.wrap {
+   width: min(var(--content-width), 100% - var(--page-gutter));
+   margin-inline: auto;
+}
+
+.tz {
+   background: var(--page-background) var(--tz);
+}
+
+.cta {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: .625rem;
+   min-height: 3rem;
+   padding: .75rem 1.5rem;
+   border: 0;
+   border-radius: var(--radius-xs);
+   background: var(--button-background);
+   color: var(--button-text);
+   font: 600 1.125rem var(--font-heading);
+   text-decoration: none;
+}
+
+.cta:hover {
+   filter: brightness(1.07);
+}
+
+.cta svg {
+   width: 1.375rem;
+   height: 1.375rem;
+   stroke-width: 3.2;
+}
+
+.text-link {
+   margin-top: .8rem;
+   padding: var(--space-xs);
+   border: 0;
+   background: none;
+   color: var(--link);
+   text-decoration: underline;
+   font-weight: 600;
+}

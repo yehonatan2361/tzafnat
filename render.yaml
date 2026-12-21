@@ -1,0 +1,21 @@
+services:
+   - type: web
+     runtime: static
+     name: tzafnat-tax-website
+     branch: main
+     autoDeployTrigger: commit
+     buildCommand: mkdir -p dist && cp -r *.html css js fonts images favicon.ico robots.txt sitemap.xml dist/
+     staticPublishPath: ./dist
+     routes:
+        - type: rewrite
+          source: /services
+          destination: /services.html
+        - type: rewrite
+          source: /contact
+          destination: /contact.html
+        - type: rewrite
+          source: /faq
+          destination: /faq.html
+        - type: rewrite
+          source: /privacy
+          destination: /privacy.html
