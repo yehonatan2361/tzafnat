@@ -97,12 +97,12 @@
 
 .promises {
    display: flex;
+   flex-wrap: wrap;
    justify-content: center;
-   gap: 1.75rem;
+   gap: 0 1.75rem;
    margin: 0;
    padding: 0;
    list-style: none;
-   white-space: nowrap;
    font-weight: 600;
    font-size: clamp(.8125rem, calc(5.2cqi - .2125rem), 1.375rem);
    line-height: 1.75rem;

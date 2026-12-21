@@ -6,8 +6,8 @@
    const sendTimeoutMilliseconds = 15000;
    const validators = {
       "full-name": input => input.value.trim() ? "" : "נא למלא שם",
-      phone: input => /^(\+972|0)\d{8,9}$/.test(input.value.replace(/[\s-]/g, "")) ? "" : "נא למלא מספר טלפון תקין",
-      email: input => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(input.value) ? "" : "נא למלא כתובת אימייל תקינה",
+      phone: input => /^(\+972|0)\d{8,9}$/.test(input.value.replace(/[\s-]/g, "")) ? "" : "נא למלא מספר טלפון תקין, למשל 050-1234567",
+      email: input => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(input.value) ? "" : "נא למלא כתובת אימייל תקינה, למשל name@example.com",
       consent: input => input.checked ? "" : "יש לאשר את מדיניות הפרטיות"
    };
 

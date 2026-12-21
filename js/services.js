@@ -2,7 +2,6 @@
    const cards = [...document.querySelectorAll(".service-card")];
    const root = document.documentElement;
    const compactLayout = matchMedia("(max-width: 900px)");
-   const openDirections = ["opens-down", "opens-middle", "opens-up"];
    const minimumFontRem = 0.8125;
    const fontStepRem = 0.0625;
    const refitDelay = 150;
@@ -16,11 +15,25 @@
       return cards.find(card => card.classList.contains("is-selected"))?.dataset.service;
    }
 
+   function setToggleState(card, isSelected) {
+      const button = card.querySelector("button");
+      const isExpandable = isFitting() && compactLayout.matches;
+      if (isExpandable) {
+         button.removeAttribute("aria-pressed");
+         button.setAttribute("aria-expanded", isSelected);
+         button.setAttribute("aria-controls", `service-text-${card.dataset.service}`);
+      } else {
+         button.removeAttribute("aria-expanded");
+         button.removeAttribute("aria-controls");
+         button.setAttribute("aria-pressed", isSelected);
+      }
+   }
+
    function clearSelection() {
       cards.forEach(card => {
-         card.classList.remove("is-selected", ...openDirections);
-         card.style.height = "";
-         card.querySelector("button").setAttribute("aria-pressed", false);
+         card.classList.remove("is-selected");
+         card.style.minHeight = "";
+         setToggleState(card, false);
       });
    }
 
@@ -29,11 +42,12 @@
       const card = cards.find(candidate => candidate.dataset.service === serviceName);
       if (!card) return;
       if (isFitting() && compactLayout.matches) {
-         card.style.height = `${card.offsetHeight}px`;
-         card.classList.add(openDirections[cards.indexOf(card)]);
+         cards.forEach(otherCard => {
+            otherCard.style.minHeight = `${otherCard.offsetHeight}px`;
+         });
       }
       card.classList.add("is-selected");
-      card.querySelector("button").setAttribute("aria-pressed", true);
+      setToggleState(card, true);
    }
 
    function toggleServiceByUser(card) {
@@ -47,7 +61,9 @@
 
    function getContentSpace(card) {
       const style = getComputedStyle(card);
-      return card.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      const cue = card.querySelector(".service-card-cue");
+      const cueSpace = cue.offsetHeight ? cue.offsetHeight + parseFloat(getComputedStyle(cue).marginTop) : 0;
+      return card.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - cueSpace;
    }
 
    function setFontSize(paragraphs, fontSize) {
@@ -84,7 +100,7 @@
       const style = getComputedStyle(preview);
       const lineHeight = parseFloat(style.lineHeight);
       const space = getContentSpace(card) - card.querySelector("h2").offsetHeight - parseFloat(style.marginTop);
-      return Math.max(1, Math.floor(space / lineHeight)) * lineHeight + 1;
+      return Math.max(2, Math.floor(space / lineHeight)) * lineHeight + 1;
    }
 
    function truncatePreview(preview, words, maxHeight) {

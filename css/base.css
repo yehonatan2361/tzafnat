@@ -74,8 +74,8 @@
    --sky-border: #D3E5F6;
    --sky-corner: #DCECFB;
 
-   --button-background: #F07A12;
-   --hero-heading-accent: #F07A12;
+   --button-background: #B85500;
+   --hero-heading-accent: #FFD9A0;
    --button-text: var(--white);
 
    --page-background: var(--white);
@@ -87,13 +87,14 @@
    --bar-background: var(--blue);
    --bar-text: var(--white);
    --bar-icon: var(--orange);
-   --field-border: var(--sky-border);
+   --field-border: #6F8FB0;
    --text-muted: #4F6380;
-   --bar-text-soft: var(--sky-corner);
+   --bar-text-soft: var(--white);
    --field-error: var(--red);
    --control-background: var(--blue);
    --control-text: var(--white);
-   --control-open-background: var(--orange);
+   --control-open-background: var(--button-background);
+   --control-open-text: var(--button-text);
    --action-background: var(--blue-dark);
    --action-text: var(--white);
    --ink-background: var(--text);

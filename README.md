@@ -20,9 +20,9 @@ Static Hebrew (RTL) website for Tzafnat Duchan, a tax advisor and bookkeeper in 
 | `js/privacy-dialog.js` | The privacy policy window opened from the privacy links (see "Privacy window"). Loaded on every page. |
 | `js/studio-signature.js` | The hidden studio signature: opens the Nexa.studio GIF from a keyboard shortcut or a pull at the bottom of the page. Loaded on every page. |
 | `js/nav.js` | The 3-line menu, and the measuring of the header and contact bar heights into `--header-height` and `--contact-bar-height`. |
-| `js/services.js` | Highlights the selected service card (also from the `#company`, `#licensed`, `#exempt` link), fits the card text to the screen, and up to 900px shows a shortened preview that opens to the full text on tap. |
+| `js/services.js` | Highlights the selected service card (also from the `#company`, `#licensed`, `#exempt` link), fits the card text to the screen, and up to 900px shows a shortened preview with a "קראו עוד" cue that opens to the full text in place on tap. On the phone the card button exposes `aria-expanded` and `aria-controls`; on wider screens it exposes `aria-pressed`. On short screens the page grows and scrolls instead of cutting the cards. |
 | `js/faq.js` | Reports opened questions and scrolls an opened answer clear of the fixed contact bar. |
-| `js/testimonials.js` | The testimonials carousel. |
+| `js/testimonials.js` | The testimonials carousel: auto-advances every 6 seconds, with previous/next buttons and a pause/play button under it. It starts paused when the system asks for reduced motion, and never moves while the "stop animations" option is on, while hovered, touched or focused. |
 | `js/contact-form.js` | Form validation and sending (Web3Forms or WhatsApp). |
 | `js/contact-form-fit.js` | On phones (up to 800px) compacts the contact page and sizes the message box so the form fits one screen; off when text is enlarged. |
 | `js/analytics.js` | Google Analytics 4 (gtag.js) loader, Consent Mode, event tracking. |
@@ -57,7 +57,7 @@ Then open `http://localhost:8000/`. Opening `index.html` by double click also wo
 | Privacy policy | `privacy.html` only: the text inside `.prose`. The privacy window loads it from there, so no second copy exists. |
 | Builder credit | `tools/site-pages.json` (`studioUrl`), then `node tools/sync-pages.mjs`. The sync updates the "האתר נבנה ע״י NEXA .STUDIO" link in the footer blue bar of all six HTML pages. |
 
-Colours: change the variables at the top of `css/base.css`. The orange button colour (`--button-background`) and the orange heading accent (`--hero-heading-accent`) are separate single lines. The high-contrast mode overrides them in `css/accessibility.css`.
+Colours: change the variables at the top of `css/base.css`. The button colour (`--button-background`, dark orange `#B85500` with white text) and the contact heading accent (`--hero-heading-accent`, light orange `#FFD9A0`) are separate single lines; both were chosen to meet WCAG AA contrast. The light heading passes only on the darker triangle texture (`images/texture-triangles.svg`). The high-contrast mode overrides them in `css/accessibility.css`.
 
 ## Contact form
 
@@ -154,7 +154,7 @@ No personal data (name, phone, email, message) is ever sent to GA4.
 | `phone_click`, `email_click` | Click on a phone or email link | `click_location` (`contact_bar`, `contact_page`, `accessibility_statement`, `privacy_page`, `form_message`) |
 | `whatsapp_click` | Click on the floating WhatsApp button | `click_location` (`floating_button`) |
 | `menu_open` | The 3-line menu is opened | none |
-| `testimonial_swipe` | A visitor scrolls the testimonials (finger, mouse, arrow keys); not auto-advance | `direction` (`next`, `previous`) |
+| `testimonial_swipe` | A visitor moves the testimonials (finger, mouse, arrow keys, previous/next buttons); not auto-advance | `direction` (`next`, `previous`) |
 | `form_start` | First input in the contact form, once | none |
 | `form_submit_success` | The form was sent successfully (email destination only) | none |
 
@@ -172,7 +172,8 @@ Automated tests live in `.claude/tests` (Playwright, axe, W3C HTML validator). S
 - 404 page: check on Render after the first deploy that the custom `404.html` is served.
 - Business email on the domain.
 - GA4: after launch, accept the cookie banner on the live site and check Realtime and DebugView. Not yet verified. Then mark the key events and register the custom dimensions, and set the account settings listed in "Measurement".
-- Legal review of the privacy policy and the accessibility statement. The statement claims level AA and suitable contrast, while the orange button and the orange heading are below that contrast; the owner decided to leave it as is.
+- Legal review of the privacy policy and the accessibility statement. The contrast of the buttons, the contact heading, the form fields and the blue banner texts was fixed. The statement text was left as is by the owner's choice; the orange frame of a selected service card and the orange stripe beside the FAQ note are still below 3:1 on white.
+- The accessibility fixes (services page on short screens, colours, form field borders, testimonials controls, service card cue and state, wrapping lines, form error examples, privacy dialog announcements) were written without tests or checks, at the owner's request. Tests and an accessibility check are still to be run.
 - Google Search Console: verify the domain and submit the sitemap (with the final address), and run the Rich Results Test on the home page.
 - Check on real Safari and iPhone.
 - Studio signature: not tested yet. Check the pull on a real iPhone and a real Android phone, and the shortcut in Edge (Collections uses `Ctrl+Shift+Y`) and in Firefox.

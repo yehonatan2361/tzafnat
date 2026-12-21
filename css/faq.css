@@ -42,7 +42,7 @@
 .faq details[open] summary svg {
    rotate: 45deg;
    background: var(--control-open-background);
-   color: var(--control-text);
+   color: var(--control-open-text);
 }
 
 .faq details p {
@@ -58,11 +58,4 @@
    background: var(--surface);
    color: var(--text-muted);
    font-size: clamp(.78125rem, 3.4vw, .9375rem);
-   white-space: nowrap;
-}
-
-@media (max-width: 320px) {
-   .legal-note {
-      white-space: normal;
-   }
 }

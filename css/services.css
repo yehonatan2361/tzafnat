@@ -4,8 +4,8 @@
 }
 
 html:not(.a11y-large) .services-page {
-   height: calc(100vh - var(--header-height) - var(--contact-bar-height));
-   height: calc(100dvh - var(--header-height) - var(--contact-bar-height));
+   min-height: calc(100vh - var(--header-height) - var(--contact-bar-height));
+   min-height: calc(100dvh - var(--header-height) - var(--contact-bar-height));
 }
 
 .services-page .hero {
@@ -16,10 +16,9 @@ html:not(.a11y-large) .services-page {
    flex: 1;
    display: grid;
    grid-template-columns: repeat(3, minmax(0, 1fr));
-   grid-template-rows: minmax(0, 1fr);
+   grid-template-rows: minmax(min-content, 1fr);
    align-items: stretch;
    gap: 1.375rem;
-   min-height: 0;
    padding-block: calc(clamp(1.125rem, 2.4vw, 1.875rem) + 1rem) .875rem;
 }
 
@@ -37,11 +36,7 @@ html:not(.a11y-large) .services-page {
 }
 
 html:not(.a11y-large) .service-card {
-   min-height: 0;
-}
-
-html:not(.a11y-large) .service-card:not(.is-selected) {
-   overflow: hidden;
+   min-height: min-content;
 }
 
 .service-card:hover {
@@ -72,7 +67,8 @@ html:not(.a11y-large) .service-card:not(.is-selected) {
    font-weight: 600;
 }
 
-.service-card-preview {
+.service-card-preview,
+.service-card-cue {
    display: none;
 }
 
@@ -151,33 +147,39 @@ html:not(.a11y-large) .service-card:not(.is-selected) {
    }
 
    html:not(.a11y-large) .service-card.is-selected {
-      z-index: 5;
-      border: var(--border-width) solid var(--surface-border);
-      box-shadow: none;
+      flex: 0 0 auto;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 1.125rem 2.5rem color-mix(in srgb, var(--text) 18%, transparent);
       transform: none;
    }
 
-   html:not(.a11y-large) .service-card.is-selected .service-card-content {
-      position: absolute;
-      inset-inline: -.375rem;
-      padding: 1rem 1.25rem;
-      border: 3px solid var(--accent);
-      border-radius: .875rem;
-      background: var(--surface);
-      box-shadow: 0 1.125rem 2.5rem color-mix(in srgb, var(--text) 27%, transparent);
+   html:not(.a11y-large) .service-card-cue {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: .3125rem;
+      margin-top: .375rem;
+      color: var(--heading);
+      font: 600 .9375rem/1.4 var(--font-body);
    }
 
-   html:not(.a11y-large) .service-card.is-selected.opens-down .service-card-content {
-      top: -.375rem;
+   html:not(.a11y-large) .service-card-cue svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      stroke-width: 2.6;
    }
 
-   html:not(.a11y-large) .service-card.is-selected.opens-middle .service-card-content {
-      top: 50%;
-      transform: translateY(-50%);
+   .service-card-cue .cue-when-open,
+   .service-card.is-selected .service-card-cue .cue-when-closed {
+      display: none;
    }
 
-   html:not(.a11y-large) .service-card.is-selected.opens-up .service-card-content {
-      bottom: -.375rem;
+   .service-card.is-selected .service-card-cue .cue-when-open {
+      display: inline;
+   }
+
+   .service-card.is-selected .service-card-cue svg {
+      rotate: 180deg;
    }
 
    html:not(.a11y-large) .service-card.is-selected .service-card-text {

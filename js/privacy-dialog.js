@@ -6,6 +6,9 @@
    const loadingText = "טוען…";
    const loadFailureText = "לא הצלחנו לטעון את מדיניות הפרטיות.";
    const newTabLinkText = "פתיחת מדיניות הפרטיות בכרטיסייה חדשה";
+   const loadingAnnouncement = "טוען את מדיניות הפרטיות";
+   const loadedAnnouncement = "מדיניות הפרטיות נטענה";
+   const failureAnnouncement = "לא הצלחנו לטעון את מדיניות הפרטיות";
    const dialogMarkup = `
 <div class="statement tz" hidden>
    <div class="statement-box" id="privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
@@ -14,6 +17,7 @@
          <button class="close" type="button" aria-label="סגירת מדיניות הפרטיות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
       <div class="statement-body" tabindex="0"></div>
+      <div class="statement-announcer" role="status"></div>
    </div>
 </div>`;
    const { find, setInert } = accessibilityInterface;
@@ -25,11 +29,17 @@
 
    const closeButton = find(".close", dialog);
    const body = find(".statement-body", dialog);
+   const announcer = find(".statement-announcer", dialog);
    let policyNodes = null;
    let opener = null;
    let latestOpenId = 0;
 
+   function announce(message) {
+      announcer.textContent = message;
+   }
+
    function setDialogOpen(isOpen) {
+      if (!isOpen) announce("");
       dialog.hidden = !isOpen;
       document.body.classList.toggle("is-locked", isOpen);
       setInert(privacyInertSelector, isOpen);
@@ -105,6 +115,7 @@
       showState(createParagraph(loadingText));
       setDialogOpen(true);
       closeButton.focus();
+      announce(loadingAnnouncement);
       let nodes;
       try {
          nodes = await loadPolicyNodes(link.href);
@@ -113,6 +124,7 @@
          if (isStaleOpen(openId)) return;
          if (link.closest("form")) {
             showLoadFailure(link.href);
+            announce(failureAnnouncement);
             return;
          }
          closeDialog(false);
@@ -121,6 +133,7 @@
       }
       if (isStaleOpen(openId)) return;
       showPolicy(nodes);
+      announce(loadedAnnouncement);
    }
 
    document.addEventListener("click", event => {

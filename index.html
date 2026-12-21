@@ -102,7 +102,7 @@
 
    <section class="testimonials" aria-label="המלצות">
       <div class="wrap">
-         <div class="testimonial-track" tabindex="0" role="group" aria-label="המלצות של לקוחות">
+         <div class="testimonial-track" id="testimonial-track" tabindex="0" role="group" aria-label="המלצות של לקוחות">
             <blockquote class="testimonial">
                <p>אני שמח להמליץ בחום וביטחון על צפנת, אשר ההיכרות שלי איתה רבת שנים. הכרתי את צפנת בתחילת דרכה כמנהלת חשבונות צעירה, כשעבדה במשך כמה שנים במשרד רואה החשבון שלי והייתה אחראית על הטיפול השוטף בתיק שלי.</p>
                <p>לאורך כל שנות ההיכרות והעבודה המשותפת התרשמתי ממנה כאשת מקצוע מצוינת, יסודית, אחראית ומסורה, בעלת ידע מקצועי רחב, סדר וארגון, ויכולת לתת מענה מהיר ומדויק לכל צורך שעולה.</p>
@@ -123,6 +123,11 @@
                <footer>פיראס להוואני</footer>
             </blockquote>
             <div class="testimonial is-empty" aria-hidden="true"></div>
+         </div>
+         <div class="testimonial-controls">
+            <button class="testimonial-arrow" type="button" data-direction="previous" aria-controls="testimonial-track" aria-label="ההמלצה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="testimonial-arrow" type="button" data-direction="next" aria-controls="testimonial-track" aria-label="ההמלצה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="testimonial-pause" type="button"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 4l13 8-13 8z"/></svg><span class="pause-label">השהיית ההחלפה</span></button>
          </div>
       </div>
    </section>

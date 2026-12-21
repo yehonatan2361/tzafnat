@@ -234,6 +234,14 @@
    background: var(--overlay-open);
 }
 
+.statement-announcer {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip-path: inset(50%);
+}
+
 .statement-body {
    flex: 1;
    overflow-y: auto;
@@ -373,6 +381,7 @@ html.a11y-contrast {
    --control-background: #FFEB3B;
    --control-text: #000;
    --control-open-background: #FFEB3B;
+   --control-open-text: #000;
    --action-background: #FFEB3B;
    --action-text: #000;
    --ink-background: #FFEB3B;
