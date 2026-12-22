@@ -1,8 +1,11 @@
 (function () {
    const cards = [...document.querySelectorAll(".service-card")];
+   const grid = document.querySelector(".services-grid");
    const root = document.documentElement;
    const compactLayout = matchMedia("(max-width: 900px)");
-   const minimumFontRem = 0.8125;
+   const scrollingLandscape = matchMedia("(orientation: landscape) and (max-height: 500px)");
+   const minimumFontRem = 1;
+   const maximumRemovedLines = 3;
    const fontStepRem = 0.0625;
    const refitDelay = 150;
    let refitTimer = null;
@@ -11,14 +14,17 @@
       return !root.classList.contains("a11y-large");
    }
 
+   function isFloating() {
+      return isFitting() && compactLayout.matches;
+   }
+
    function getSelectedService() {
       return cards.find(card => card.classList.contains("is-selected"))?.dataset.service;
    }
 
    function setToggleState(card, isSelected) {
       const button = card.querySelector("button");
-      const isExpandable = isFitting() && compactLayout.matches;
-      if (isExpandable) {
+      if (isFloating()) {
          button.removeAttribute("aria-pressed");
          button.setAttribute("aria-expanded", isSelected);
          button.setAttribute("aria-controls", `service-text-${card.dataset.service}`);
@@ -32,22 +38,25 @@
    function clearSelection() {
       cards.forEach(card => {
          card.classList.remove("is-selected");
-         card.style.minHeight = "";
          setToggleState(card, false);
       });
+      grid.style.minHeight = "";
+   }
+
+   function reserveSpaceForFloatingCard(card, gridHeight) {
+      const style = getComputedStyle(grid);
+      const neededHeight = card.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      grid.style.minHeight = `${Math.max(gridHeight, neededHeight)}px`;
    }
 
    function selectService(serviceName) {
       clearSelection();
       const card = cards.find(candidate => candidate.dataset.service === serviceName);
       if (!card) return;
-      if (isFitting() && compactLayout.matches) {
-         cards.forEach(otherCard => {
-            otherCard.style.minHeight = `${otherCard.offsetHeight}px`;
-         });
-      }
+      const gridHeight = grid.getBoundingClientRect().height;
       card.classList.add("is-selected");
       setToggleState(card, true);
+      if (isFloating()) reserveSpaceForFloatingCard(card, gridHeight);
    }
 
    function toggleServiceByUser(card) {
@@ -72,15 +81,16 @@
       });
    }
 
-   function overflows(card) {
-      return card.querySelector(".service-card-content").offsetHeight > getContentSpace(card);
+   function isPageScrollable() {
+      return root.scrollHeight > root.clientHeight;
    }
 
    function fitFontSize() {
+      if (scrollingLandscape.matches) return;
       const paragraphs = [...document.querySelectorAll(".service-card-text p")];
       const rootFontSize = parseFloat(getComputedStyle(root).fontSize);
       let sizeRem = parseFloat(getComputedStyle(paragraphs[0]).fontSize) / rootFontSize;
-      while (cards.some(overflows) && sizeRem > minimumFontRem) {
+      while (isPageScrollable() && sizeRem > minimumFontRem) {
          sizeRem -= fontStepRem;
          setFontSize(paragraphs, `${sizeRem}rem`);
       }
@@ -96,11 +106,12 @@
       return preview;
    }
 
-   function getMaxPreviewHeight(card, preview) {
+   function getMaxPreviewHeight(card, preview, removedLines) {
       const style = getComputedStyle(preview);
       const lineHeight = parseFloat(style.lineHeight);
       const space = getContentSpace(card) - card.querySelector("h2").offsetHeight - parseFloat(style.marginTop);
-      return Math.max(2, Math.floor(space / lineHeight)) * lineHeight + 1;
+      const minimumLines = scrollingLandscape.matches ? 2 : 1;
+      return Math.max(minimumLines, Math.floor(space / lineHeight) - removedLines) * lineHeight + 1;
    }
 
    function truncatePreview(preview, words, maxHeight) {
@@ -115,22 +126,48 @@
       preview.textContent = `${words.slice(0, low).join(" ").replace(/[.,:;]$/, "")}…`;
    }
 
-   function fitPreview(card) {
+   function fitPreview(card, removedLines) {
       const preview = findOrCreatePreview(card);
       const words = [...card.querySelectorAll(".service-card-text p")].map(paragraph => paragraph.textContent.trim()).join(" ").split(/\s+/);
-      const maxHeight = getMaxPreviewHeight(card, preview);
+      const maxHeight = getMaxPreviewHeight(card, preview, removedLines);
       preview.textContent = words.join(" ");
       if (preview.offsetHeight > maxHeight) truncatePreview(preview, words, maxHeight);
    }
 
+   function fitPreviews(removedLines) {
+      cards.forEach(card => {
+         findOrCreatePreview(card).textContent = "";
+      });
+      cards.forEach(card => fitPreview(card, removedLines));
+   }
+
    function fitCards() {
       if (!compactLayout.matches) return fitFontSize();
-      cards.forEach(fitPreview);
+      fitPreviews(0);
+      if (scrollingLandscape.matches) return;
+      for (let removedLines = 1; removedLines <= maximumRemovedLines && isPageScrollable(); removedLines += 1) {
+         fitPreviews(removedLines);
+      }
+      grid.classList.toggle("is-minimal", isPageScrollable());
+   }
+
+   function closeFloatingCardOutside(target) {
+      const selectedCard = cards.find(card => card.classList.contains("is-selected"));
+      if (isFloating() && selectedCard && !selectedCard.contains(target)) clearSelection();
+   }
+
+   function closeFloatingCardWithEscape(event) {
+      const selectedCard = cards.find(card => card.classList.contains("is-selected"));
+      if (event.key !== "Escape" || event.defaultPrevented || !isFloating() || !selectedCard) return;
+      const hadFocus = selectedCard.contains(document.activeElement);
+      clearSelection();
+      if (hadFocus) selectedCard.querySelector("button").focus();
    }
 
    function refit() {
       const selectedService = getSelectedService();
       clearSelection();
+      grid.classList.remove("is-minimal");
       setFontSize(document.querySelectorAll(".service-card p"), "");
       if (isFitting()) fitCards();
       selectService(selectedService);
@@ -144,8 +181,11 @@
    cards.forEach(card => card.addEventListener("click", event => {
       if (!event.target.closest("a")) toggleServiceByUser(card);
    }));
+   document.addEventListener("click", event => closeFloatingCardOutside(event.target));
+   document.addEventListener("focusin", event => closeFloatingCardOutside(event.target));
+   document.addEventListener("keydown", closeFloatingCardWithEscape);
    addEventListener("resize", scheduleRefit);
-   new MutationObserver(scheduleRefit).observe(root, { attributes: true, attributeFilter: ["class"] });
+   new MutationObserver(scheduleRefit).observe(root, { attributes: true, attributeFilter: ["class", "style"] });
 
    refit();
    selectService(location.hash.slice(1));

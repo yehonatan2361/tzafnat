@@ -62,66 +62,6 @@
    user-select: none;
 }
 
-.testimonial-controls {
-   display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   justify-content: center;
-   gap: .75rem;
-   margin-top: .75rem;
-}
-
-.testimonial-arrow,
-.testimonial-pause {
-   display: inline-flex;
-   align-items: center;
-   justify-content: center;
-   gap: .5rem;
-   min-width: var(--tap-size);
-   min-height: var(--tap-size);
-   border: var(--border-width) solid var(--control-background);
-   border-radius: var(--radius-pill);
-   background: var(--control-background);
-   color: var(--control-text);
-   font: 600 1rem var(--font-body);
-}
-
-.testimonial-arrow {
-   padding: 0;
-}
-
-.testimonial-arrow svg {
-   width: 1.5rem;
-   height: 1.5rem;
-   stroke-width: 3;
-}
-
-.testimonial-arrow:hover:not(:disabled) {
-   background: var(--action-background);
-}
-
-.testimonial-arrow:disabled {
-   border-style: dashed;
-   border-color: var(--text-muted);
-   background: transparent;
-   color: var(--text-muted);
-   cursor: default;
-}
-
-.testimonial-pause {
-   padding-inline: 1.125rem;
-   border-color: var(--heading);
-   background: var(--page-background);
-   color: var(--heading);
-}
-
-.testimonial-pause svg {
-   width: 1.125rem;
-   height: 1.125rem;
-   fill: currentColor;
-   stroke: none;
-}
-
 .testimonial {
    flex: 0 0 calc((100% - 2rem) / 3 * 1.6);
    min-height: 11.875rem;

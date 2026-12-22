@@ -20,11 +20,13 @@ Static Hebrew (RTL) website for Tzafnat Duchan, a tax advisor and bookkeeper in 
 | `js/privacy-dialog.js` | The privacy policy window opened from the privacy links (see "Privacy window"). Loaded on every page. |
 | `js/studio-signature.js` | The hidden studio signature: opens the Nexa.studio GIF from a keyboard shortcut or a pull at the bottom of the page. Loaded on every page. |
 | `js/nav.js` | The 3-line menu, and the measuring of the header and contact bar heights into `--header-height` and `--contact-bar-height`. |
-| `js/services.js` | Highlights the selected service card (also from the `#company`, `#licensed`, `#exempt` link), fits the card text to the screen, and up to 900px shows a shortened preview with a "קראו עוד" cue that opens to the full text in place on tap. On the phone the card button exposes `aria-expanded` and `aria-controls`; on wider screens it exposes `aria-pressed`. On short screens the page grows and scrolls instead of cutting the cards. |
+| `js/services.js` | Highlights the selected service card (also from the `#company`, `#licensed`, `#exempt` link), fits the card text to the screen, and up to 900px shows a shortened preview with a "קראו עוד" cue that opens the full text in a card that floats above the others on tap (closes with the cue, a tap outside or Escape). On the phone the card button exposes `aria-expanded` and `aria-controls`; on wider screens it exposes `aria-pressed`. The page measures itself and fits one screen on phones in portrait, tablets and desktops; phones held in landscape, very small screens and enlarged text scroll instead of cutting the cards or shrinking the text below 16px. |
 | `js/faq.js` | Reports opened questions and scrolls an opened answer clear of the fixed contact bar. |
-| `js/testimonials.js` | The testimonials carousel: auto-advances every 6 seconds, with previous/next buttons and a pause/play button under it. It starts paused when the system asks for reduced motion, and never moves while the "stop animations" option is on, while hovered, touched or focused. |
+| `js/testimonials.js` | The testimonials carousel: auto-advances every 6 seconds and can be moved by swipe, mouse drag or arrow keys. It has no visible buttons, by the owner's choice: the "stop animations" option in the accessibility menu is what stops it. It never moves by itself while that option is on, while the system asks for reduced motion, while hovered, touched or focused. |
 | `js/contact-form.js` | Form validation and sending (Web3Forms or WhatsApp). |
 | `js/contact-form-fit.js` | On phones (up to 800px) compacts the contact page and sizes the message box so the form fits one screen; off when text is enlarged. |
+| `js/map-prerender.js` | Prepares the contact page map before the visitor scrolls to it. Google draws the map only while it is on screen, so once the page has loaded and the map was added to `#contact-map` (after cookie consent) the script places the map, fully transparent, inside the viewport until the first scroll or for 6 seconds. Without consent there is no map and nothing is requested from Google Maps. |
+| `js/contact-map.js` | Shows the Google map on the contact page once cookies are accepted (see "Measurement"). |
 | `js/analytics.js` | Google Analytics 4 (gtag.js) loader, Consent Mode, event tracking. |
 | `js/consent.js` | Cookie banner, the saved choice, and the "change cookie choice" button (also used inside the privacy window). |
 | `fonts/`, `images/`, `favicon.ico` | Self-hosted fonts, images and icons (`images/favicon.svg`, `images/apple-touch-icon.png`, `favicon.ico`). `images/nexa-studio.gif` (looping GIF) and `images/nexa-studio-still.jpg` (still frame for reduced motion) belong to the studio signature. |
@@ -50,11 +52,12 @@ Then open `http://localhost:8000/`. Opening `index.html` by double click also wo
 | Phone | `js/site-config.js` (`phoneDisplay`, `phoneLink`), then `node tools/sync-pages.mjs`. The sync updates the footer contact bar in all six HTML pages, the phone card in `contact.html`, the phone link in `privacy.html` and `telephone` in the JSON-LD block of `index.html`. The floating WhatsApp button in the footer opens a chat with the number in `phoneLink`, rendered by the same sync. |
 | Email | `js/site-config.js` (`email`), then `node tools/sync-pages.mjs`. The sync updates the footer contact bar in all six HTML pages, the email card in `contact.html`, the mailto link in `privacy.html` and `email` in the JSON-LD block of `index.html`. |
 | Domain | `js/site-config.js` (`siteOrigin`), then `node tools/sync-pages.mjs`. The sync updates `canonical`, `og:url` and `og:image` in the pages, `url` in the JSON-LD block, `sitemap.xml` and `robots.txt`. |
-| Address | `contact.html` (address card, map `title`, map `src` after `q=`); `streetAddress` and `addressLocality` in the JSON-LD block of `index.html` |
+| Address | `contact.html` (address card; in `#contact-map-template` the map `title` and the map `src`: the URL-encoded text between `!2m1!1s` and `!6i16`); `streetAddress` and `addressLocality` in the JSON-LD block of `index.html` |
 | Opening hours | `contact.html` (hours card); `openingHoursSpecification` in the JSON-LD block of `index.html` |
 | FAQ item | `faq.html` only: copy a `<details>` block, change the `<h2>` and the `<p>`. The first block is the one that opens by default. |
 | Testimonial | `index.html` only: in `.testimonial-track`, replace the one remaining empty `<div class="testimonial is-empty">` (the last card) with a `<blockquote class="testimonial">` (paragraphs, then `<footer>` with the name). Use `is-short` for a short text, as the existing cards do. |
 | Privacy policy | `privacy.html` only: the text inside `.prose`. The privacy window loads it from there, so no second copy exists. |
+| Google site verification | `tools/site-pages.json` (`googleSiteVerification` on the `index.html` entry), then `node tools/sync-pages.mjs`. The sync writes the `google-site-verification` tag into the head of `index.html`. |
 | Builder credit | `tools/site-pages.json` (`studioUrl`), then `node tools/sync-pages.mjs`. The sync updates the "האתר נבנה ע״י NEXA .STUDIO" link in the footer blue bar of all six HTML pages. |
 
 Colours: change the variables at the top of `css/base.css`. The button colour (`--button-background`, dark orange `#B85500` with white text) and the contact heading accent (`--hero-heading-accent`, light orange `#FFD9A0`) are separate single lines; both were chosen to meet WCAG AA contrast. The light heading passes only on the darker triangle texture (`images/texture-triangles.svg`). The high-contrast mode overrides them in `css/accessibility.css`.
@@ -85,7 +88,7 @@ The "מדיניות פרטיות" links (bottom bar, the consent line in the con
 
 If the policy cannot be loaded: from the form the window stays open with a link to open the policy in a new tab; from any other link the visitor is taken to `privacy.html` in the same tab.
 
-The "change cookie choice" button exists in `privacy.html` and inside the window. It appears only when `googleAnalyticsId` is set; `js/consent.js` reveals it in both places.
+The "change cookie choice" button (`data-cookie-settings`) exists in `privacy.html`, inside the window and in the map placeholder on the contact page. It appears only when `googleAnalyticsId` is set; `js/consent.js` reveals it in all three places.
 
 ## Studio signature
 
@@ -128,9 +131,11 @@ Launching first on an `onrender.com` address: change `siteOrigin` in `js/site-co
 
 ## Measurement
 
-Only Google Analytics 4 (GA4), through gtag.js, is loaded by the site. Nothing is loaded or sent until the visitor accepts the cookie banner.
+The site loads two Google services: Google Analytics 4 (GA4), through gtag.js, and the Google Maps embed on the contact page. Neither is requested until the visitor accepts the cookie banner.
 
-1. The GA4 measurement id is set in `googleAnalyticsId` in `js/site-config.js`. An empty id turns the cookie banner and the "change cookie choice" button off and loads nothing.
+The map: `contact.html` holds the iframe in an inert `<template>` and shows a placeholder of the same size with a "change cookie choice" button. After acceptance `js/contact-map.js` replaces the placeholder with the map, at once and on every later visit. Changing the choice to a refusal reloads the page without the map and without GA4; returning with the browser's Back button to a page that was open before the refusal reloads it too. Other tabs that are already open change only on their next page load. Cookies Google already stored are not deleted.
+
+1. The GA4 measurement id is set in `googleAnalyticsId` in `js/site-config.js`. An empty id turns the cookie banner and the "change cookie choice" button off and loads nothing, so the contact page then keeps the map placeholder.
 2. Consent flow: before a choice, and after a refusal, nothing is requested or sent. On acceptance `js/analytics.js` pushes Consent Mode `default` (all denied) and then `update` (all four signals granted: `ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`), then `js`, then `config` with `send_page_view: false`, loads gtag.js once, and sends one `page_view`. The four signals are granted only on acceptance.
 3. In GA4 mark as key events: `phone_click`, `email_click`, `form_submit_success`.
 4. The custom parameters (`page_name`, `traffic_source`, `click_location`, `business_type`, `percent`, `question`, `direction`, `action`) show in GA4 reports only after they are registered as custom dimensions in GA4.
@@ -154,7 +159,7 @@ No personal data (name, phone, email, message) is ever sent to GA4.
 | `phone_click`, `email_click` | Click on a phone or email link | `click_location` (`contact_bar`, `contact_page`, `accessibility_statement`, `privacy_page`, `form_message`) |
 | `whatsapp_click` | Click on the floating WhatsApp button | `click_location` (`floating_button`) |
 | `menu_open` | The 3-line menu is opened | none |
-| `testimonial_swipe` | A visitor moves the testimonials (finger, mouse, arrow keys, previous/next buttons); not auto-advance | `direction` (`next`, `previous`) |
+| `testimonial_swipe` | A visitor moves the testimonials (finger, mouse, arrow keys); not auto-advance | `direction` (`next`, `previous`) |
 | `form_start` | First input in the contact form, once | none |
 | `form_submit_success` | The form was sent successfully (email destination only) | none |
 
@@ -173,7 +178,7 @@ Automated tests live in `.claude/tests` (Playwright, axe, W3C HTML validator). S
 - Business email on the domain.
 - GA4: after launch, accept the cookie banner on the live site and check Realtime and DebugView. Not yet verified. Then mark the key events and register the custom dimensions, and set the account settings listed in "Measurement".
 - Legal review of the privacy policy and the accessibility statement. The contrast of the buttons, the contact heading, the form fields and the blue banner texts was fixed. The statement text was left as is by the owner's choice; the orange frame of a selected service card and the orange stripe beside the FAQ note are still below 3:1 on white.
-- The accessibility fixes (services page on short screens, colours, form field borders, testimonials controls, service card cue and state, wrapping lines, form error examples, privacy dialog announcements) were written without tests or checks, at the owner's request. Tests and an accessibility check are still to be run.
+- The accessibility fixes (services page on short screens, colours, form field borders, service card cue and state, wrapping lines, form error examples, privacy dialog announcements) were written without tests or checks, at the owner's request. Tests and an accessibility check are still to be run.
 - Google Search Console: verify the domain and submit the sitemap (with the final address), and run the Rich Results Test on the home page.
 - Check on real Safari and iPhone.
 - Studio signature: not tested yet. Check the pull on a real iPhone and a real Android phone, and the shortcut in Edge (Collections uses `Ctrl+Shift+Y`) and in Firefox.

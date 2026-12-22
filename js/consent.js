@@ -2,7 +2,7 @@
    const storageKey = "tzafnat-cookie-consent";
    const bannerMarkup = `
       <section class="cookie-banner" aria-label="הודעת עוגיות">
-         <p class="cookie-text">אם תאשרו, Google Analytics ימדוד את השימוש באתר בעזרת עוגיות, ו-Google תוכל להשתמש בנתונים גם לפרסום. <a class="cookie-privacy-link" data-open-privacy>מדיניות פרטיות</a></p>
+         <p class="cookie-text">אם תאשרו, תוצג באתר מפת Google, ו-Google Analytics ימדוד את השימוש באתר בעזרת עוגיות. Google תוכל להשתמש בנתונים גם לפרסום. <a class="cookie-privacy-link" data-open-privacy>מדיניות פרטיות</a></p>
          <div class="cookie-actions">
             <button class="cookie-accept" type="button">אישור</button>
             <button class="cookie-refuse" type="button">סירוב</button>
@@ -10,6 +10,8 @@
       </section>`;
    let banner = null;
    let bannerOpener = null;
+   let isGranted = false;
+   const grantedCallbacks = [];
 
    function readChoice() {
       try {
@@ -54,20 +56,34 @@
       if (opener) banner.querySelector(".cookie-accept").focus();
    }
 
+   function grantConsent() {
+      siteAnalytics.grantConsent();
+      isGranted = true;
+      grantedCallbacks.splice(0).forEach(callback => callback());
+   }
+
+   function whenGranted(callback) {
+      if (isGranted) callback();
+      else grantedCallbacks.push(callback);
+   }
+
+   function reloadIfRefusedElsewhere(event) {
+      if (event.persisted && isGranted && readChoice() === "denied") location.reload();
+   }
+
    function chooseConsent(choice) {
-      const wasGranted = readChoice() === "granted";
+      const wasGranted = isGranted || readChoice() === "granted";
       saveChoice(choice);
-      if (choice === "granted") {
-         siteAnalytics.grantConsent();
-      } else if (wasGranted) {
+      if (choice === "denied" && wasGranted) {
          location.reload();
          return;
       }
       closeBanner();
+      if (choice === "granted") grantConsent();
    }
 
    function revealCookieSettings(root = document, getBannerOpener = settingsButton => settingsButton) {
-      const settingsButton = root.querySelector("#cookie-settings");
+      const settingsButton = root.querySelector("[data-cookie-settings]");
       if (!settingsButton) return;
       settingsButton.hidden = false;
       settingsButton.addEventListener("click", () => showBanner(getBannerOpener(settingsButton)));
@@ -77,10 +93,11 @@
       if (!siteConfig.googleAnalyticsId) return;
       revealCookieSettings();
       const choice = readChoice();
-      if (choice === "granted") siteAnalytics.grantConsent();
+      if (choice === "granted") grantConsent();
       else if (choice !== "denied") showBanner();
    }
 
-   window.siteConsent = { revealCookieSettings };
+   window.addEventListener("pageshow", reloadIfRefusedElsewhere);
+   window.siteConsent = { revealCookieSettings, whenGranted };
    start();
 })();

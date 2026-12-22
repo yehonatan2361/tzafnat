@@ -6,10 +6,6 @@
    const track = document.querySelector(".testimonial-track");
    const cards = [...track.querySelectorAll(".testimonial:not(.is-empty)")];
    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-   const pauseButton = document.querySelector(".testimonial-pause");
-   const previousButton = document.querySelector(".testimonial-arrow[data-direction='previous']");
-   const nextButton = document.querySelector(".testimonial-arrow[data-direction='next']");
-   let isAutoAdvancePaused = reducedMotion.matches;
    let isPointerHovering = false;
    let isTouching = false;
    let gesture = null;
@@ -50,46 +46,8 @@
    }
 
    function advanceAutomatically() {
-      if (isAutoAdvancePaused || isCarouselPaused() || isMotionStopped() || document.hidden || !track.offsetParent) return;
+      if (isCarouselPaused() || isMotionStopped() || document.hidden || !track.offsetParent) return;
       if (isTrackAtEnd() || !moveByCard("next")) track.scrollTo({ left: 0, behavior: "smooth" });
-   }
-
-   function renderPauseButton() {
-      pauseButton.querySelector(".pause-label").textContent = isAutoAdvancePaused ? "הפעלת ההחלפה" : "השהיית ההחלפה";
-      pauseButton.querySelector(".icon-pause").hidden = isAutoAdvancePaused;
-      pauseButton.querySelector(".icon-play").hidden = !isAutoAdvancePaused;
-   }
-
-   function setUpPauseButton() {
-      renderPauseButton();
-      pauseButton.addEventListener("click", () => {
-         isAutoAdvancePaused = !isAutoAdvancePaused;
-         renderPauseButton();
-      });
-   }
-
-   function isTrackAtStart() {
-      return Math.abs(track.scrollLeft) <= cardAlignmentTolerance;
-   }
-
-   function setArrowDisabled(button, otherButton, isDisabled) {
-      const hadFocus = document.activeElement === button;
-      button.disabled = isDisabled;
-      if (hadFocus && isDisabled) otherButton.focus();
-   }
-
-   function updateArrowButtons() {
-      setArrowDisabled(previousButton, nextButton, isTrackAtStart());
-      setArrowDisabled(nextButton, previousButton, isTrackAtEnd() || !findTargetCard("next"));
-   }
-
-   function setUpArrowButtons() {
-      [previousButton, nextButton].forEach(button => button.addEventListener("click", () => {
-         if (moveByCard(button.dataset.direction)) siteAnalytics.trackEvent("testimonial_swipe", { direction: button.dataset.direction });
-      }));
-      track.addEventListener("scroll", updateArrowButtons, { passive: true });
-      addEventListener("resize", updateArrowButtons);
-      updateArrowButtons();
    }
 
    function startGesture() {
@@ -158,8 +116,6 @@
    }
 
    setUpAutoAdvance();
-   setUpArrowButtons();
-   setUpPauseButton();
    setUpSwipeTracking();
    setUpMouseDragging();
    setUpArrowKeys();

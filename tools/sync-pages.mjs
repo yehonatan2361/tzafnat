@@ -59,6 +59,7 @@ function renderHead(page, siteData, siteConfig) {
    const lines = [
       `<head>`,
       `<meta charset="UTF-8">`,
+      ...(page.googleSiteVerification ? [`<meta name="google-site-verification" content="${escapeHtml(page.googleSiteVerification)}">`] : []),
       `<meta name="viewport" content="width=device-width, initial-scale=1">`,
       `<title>${title}</title>`,
       `<meta name="description" content="${description}">`,
