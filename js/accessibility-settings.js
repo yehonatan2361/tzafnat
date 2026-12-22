@@ -52,9 +52,7 @@
    }
 
    window.accessibilitySettings = {
-      storageKey,
       textSizes,
-      optionNames,
       createDefaultSettings,
       read: readSettings,
       save: saveSettings,

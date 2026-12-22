@@ -8,6 +8,7 @@
    const maximumRemovedLines = 3;
    const fontStepRem = 0.0625;
    const refitDelay = 150;
+   const subpixelTolerancePx = 1;
    let refitTimer = null;
 
    function isFitting() {
@@ -111,7 +112,7 @@
       const lineHeight = parseFloat(style.lineHeight);
       const space = getContentSpace(card) - card.querySelector("h2").offsetHeight - parseFloat(style.marginTop);
       const minimumLines = scrollingLandscape.matches ? 2 : 1;
-      return Math.max(minimumLines, Math.floor(space / lineHeight) - removedLines) * lineHeight + 1;
+      return Math.max(minimumLines, Math.floor(space / lineHeight) - removedLines) * lineHeight + subpixelTolerancePx;
    }
 
    function truncatePreview(preview, words, maxHeight) {
@@ -159,9 +160,9 @@
    function closeFloatingCardWithEscape(event) {
       const selectedCard = cards.find(card => card.classList.contains("is-selected"));
       if (event.key !== "Escape" || event.defaultPrevented || !isFloating() || !selectedCard) return;
-      const hadFocus = selectedCard.contains(document.activeElement);
+      const hasCardFocus = selectedCard.contains(document.activeElement);
       clearSelection();
-      if (hadFocus) selectedCard.querySelector("button").focus();
+      if (hasCardFocus) selectedCard.querySelector("button").focus();
    }
 
    function refit() {

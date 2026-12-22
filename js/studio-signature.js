@@ -8,11 +8,9 @@
    const openWindowSelector = "#site-menu:not([hidden]), #a11y-panel:not([hidden]), .statement:not([hidden])";
    const closeAnimationMs = 180;
    const pullRules = {
-      revealRatio: .18,
+      revealRatio: .06,
       revealDelayMs: 200,
-      openRatio: .4,
-      openHoldMs: 400,
-      strongOpenRatio: .6,
+      openRatio: .22,
       scrollQuietMs: 300,
       bottomTolerancePx: 2,
       zoomTolerance: .02,
@@ -21,7 +19,9 @@
       stripResistanceRatio: .2,
       stripSettleMs: 340,
       stripHandoffMs: 300,
-      clickSuppressMs: 450
+      clickSuppressMs: 450,
+      stripFollowRate: .4,
+      stripSnapDistancePx: .3
    };
    const stripMarkup = `
 <div class="studio-pull" aria-hidden="true">
@@ -153,15 +153,8 @@
       return pullRules.stripMaxHeightPx * (1 - Math.exp(-revealedDistance / resistanceScale));
    }
 
-   function calculatePullProgress(pull, now) {
-      const elapsedMs = now - pull.startTime;
-      const regularProgress = Math.min(
-         pull.distance / (pull.viewportHeight * pullRules.openRatio),
-         elapsedMs / pullRules.openHoldMs,
-         1
-      );
-      const strongProgress = Math.min(pull.distance / (pull.viewportHeight * pullRules.strongOpenRatio), 1);
-      return Math.max(regularProgress, strongProgress);
+   function calculatePullProgress(pull) {
+      return Math.min(pull.distance / (pull.viewportHeight * pullRules.openRatio), 1);
    }
 
    function renderPull(now) {
@@ -176,10 +169,10 @@
       }
       if (pull.isRevealed) {
          const targetHeight = resistedStripHeight(pull.distance, pull.viewportHeight);
-         const followRate = isMotionReduced() ? 1 : .4;
+         const followRate = isMotionReduced() ? 1 : pullRules.stripFollowRate;
          const nextHeight = stripHeight + (targetHeight - stripHeight) * followRate;
-         setStripHeight(Math.abs(targetHeight - nextHeight) < .3 ? targetHeight : nextHeight);
-         setStripProgress(calculatePullProgress(pull, now));
+         setStripHeight(Math.abs(targetHeight - nextHeight) < pullRules.stripSnapDistancePx ? targetHeight : nextHeight);
+         setStripProgress(calculatePullProgress(pull));
       }
       pull.frameId = requestAnimationFrame(renderPull);
    }
@@ -245,7 +238,7 @@
          suppressClicksUntil = performance.now() + pullRules.clickSuppressMs;
       }
       if (pull.isCancelled) return;
-      if (calculatePullProgress(pull, performance.now()) >= 1) {
+      if (calculatePullProgress(pull) >= 1) {
          handOffStrip();
          openSignature(true);
          return;

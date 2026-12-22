@@ -72,9 +72,9 @@
    }
 
    function chooseConsent(choice) {
-      const wasGranted = isGranted || readChoice() === "granted";
+      const hasEarlierConsent = isGranted || readChoice() === "granted";
       saveChoice(choice);
-      if (choice === "denied" && wasGranted) {
+      if (choice === "denied" && hasEarlierConsent) {
          location.reload();
          return;
       }

@@ -4,10 +4,12 @@
    const formStatus = document.getElementById("form-status");
    const submitButton = form.querySelector("[type='submit']");
    const sendTimeoutMilliseconds = 15000;
+   const israeliPhonePattern = /^(\+972|0)\d{8,9}$/;
+   const emailPattern = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
    const validators = {
       "full-name": input => input.value.trim() ? "" : "נא למלא שם",
-      phone: input => /^(\+972|0)\d{8,9}$/.test(input.value.replace(/[\s-]/g, "")) ? "" : "נא למלא מספר טלפון תקין, למשל 050-1234567",
-      email: input => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(input.value) ? "" : "נא למלא כתובת אימייל תקינה, למשל name@example.com",
+      phone: input => israeliPhonePattern.test(input.value.replace(/[\s-]/g, "")) ? "" : "נא למלא מספר טלפון תקין, למשל 050-1234567",
+      email: input => emailPattern.test(input.value) ? "" : "נא למלא כתובת אימייל תקינה, למשל name@example.com",
       consent: input => input.checked ? "" : "יש לאשר את מדיניות הפרטיות"
    };
 

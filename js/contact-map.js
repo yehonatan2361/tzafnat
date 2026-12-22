@@ -3,9 +3,9 @@
    const template = document.getElementById("contact-map-template");
 
    function showMap() {
-      const hadFocus = container.contains(document.activeElement);
+      const hasMapFocus = container.contains(document.activeElement);
       container.replaceChildren(template.content.cloneNode(true));
-      if (hadFocus) container.focus();
+      if (hasMapFocus) container.focus();
    }
 
    siteConsent.whenGranted(showMap);

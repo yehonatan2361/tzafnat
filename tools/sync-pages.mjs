@@ -19,8 +19,8 @@ function escapeHtml(text) {
 
 function formatJsonLdTelephone(phoneLink) {
    const digits = phoneLink.replace(/\D/g, "");
-   const nationalNumber = digits.slice(3);
-   return `+${digits.slice(0, 3)}-${nationalNumber.slice(0, 2)}-${nationalNumber.slice(2, 5)}-${nationalNumber.slice(5)}`;
+   const [, countryCode, areaCode, exchange, lineNumber] = digits.match(/^(\d{3})(\d{2})(\d{3})(\d*)$/);
+   return `+${countryCode}-${areaCode}-${exchange}-${lineNumber}`;
 }
 
 function renderStructuredData(siteData, siteConfig) {
