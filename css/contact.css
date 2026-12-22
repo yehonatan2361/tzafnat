@@ -207,7 +207,8 @@
    justify-content: center;
    gap: .875rem;
    align-self: stretch;
-   min-height: min-content;
+   min-width: 0;
+   min-height: auto;
    overflow: visible;
    padding: 1.25rem;
    text-align: center;

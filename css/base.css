@@ -280,7 +280,7 @@ svg {
 }
 
 .cta:hover {
-   filter: brightness(1.07);
+   filter: brightness(.92);
 }
 
 .cta svg {

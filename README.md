@@ -22,8 +22,8 @@ Static Hebrew (RTL) website for Tzafnat Duchan, a tax advisor and bookkeeper in 
 | `js/nav.js` | The 3-line menu, and the measuring of the header and contact bar heights into `--header-height` and `--contact-bar-height`. |
 | `js/services.js` | Highlights the selected service card (also from the `#company`, `#licensed`, `#exempt` link), fits the card text to the screen, and up to 900px shows a shortened preview with a "קראו עוד" cue that opens the full text in a card that floats above the others on tap (closes with the cue, a tap outside or Escape). On the phone the card button exposes `aria-expanded` and `aria-controls`; on wider screens it exposes `aria-pressed`. The page measures itself and fits one screen on phones in portrait, tablets and desktops; phones held in landscape, very small screens and enlarged text scroll instead of cutting the cards or shrinking the text below 16px. |
 | `js/faq.js` | Reports opened questions and scrolls an opened answer clear of the fixed contact bar. |
-| `js/testimonials.js` | The testimonials carousel: auto-advances every 6 seconds and can be moved by swipe, mouse drag or arrow keys. It has no visible buttons, by the owner's choice: the "stop animations" option in the accessibility menu is what stops it. It never moves by itself while that option is on, while the system asks for reduced motion, while hovered, touched or focused. |
-| `js/contact-form.js` | Form validation and sending (Web3Forms or WhatsApp). |
+| `js/testimonials.js` | The testimonials carousel: auto-advances every 6 seconds and can be moved by swipe, mouse drag (a drag of 60px or more moves at least one card) or arrow keys. It has no visible buttons, by the owner's choice: the "stop animations" option in the accessibility menu is what stops it. It never moves by itself while that option is on, while the system asks for reduced motion, while hovered, touched or focused. |
+| `js/contact-form.js` | Form validation and sending (Web3Forms or WhatsApp). A focused field is scrolled clear of the header and contact bar. |
 | `js/contact-form-fit.js` | On phones (up to 800px) compacts the contact page and sizes the message box so the form fits one screen; off when text is enlarged. |
 | `js/map-prerender.js` | Prepares the contact page map before the visitor scrolls to it. Google draws the map only while it is on screen, so once the page has loaded and the map was added to `#contact-map` (after cookie consent) the script places the map, fully transparent, inside the viewport until the first scroll or for 6 seconds. Without consent there is no map and nothing is requested from Google Maps. |
 | `js/contact-map.js` | Shows the Google map on the contact page once cookies are accepted (see "Measurement"). |
@@ -169,18 +169,18 @@ Simple click events are declared in the HTML: `data-track-event`, optionally `da
 
 ## Tests
 
-Automated tests live in `.claude/tests` (Playwright, axe, W3C HTML validator). See its `package.json` for the commands (`npm install`, then `npm test`).
+Automated tests live in `.claude/tests` (Playwright, axe, W3C HTML validator). See its `package.json` for the commands (`npm install`, then `npm test`). Its `README.md` explains the WebKit setup and why the three projects are run one at a time.
 
 ## Open items before launch
 
-- Web3Forms access key, then one real test send from the live site (the form has not sent a real message yet).
+- One real test send of the contact form from the live site (the Web3Forms access key is set; the tests block the real request).
 - Domain `tzafnat-duchan.com`: not in DNS on 21.12.2026. Point it to Render, then add it in Render.
 - Render account and connecting the repository through the Blueprint (nothing has been deployed yet).
 - 404 page: check on Render after the first deploy that the custom `404.html` is served.
 - Business email on the domain.
 - GA4: after launch, accept the cookie banner on the live site and check Realtime and DebugView. Not yet verified. Then mark the key events and register the custom dimensions, and set the account settings listed in "Measurement".
 - Legal review of the privacy policy and the accessibility statement. The contrast of the buttons, the contact heading, the form fields and the blue banner texts was fixed. The statement text was left as is by the owner's choice; the orange frame of a selected service card and the orange stripe beside the FAQ note are still below 3:1 on white.
-- The accessibility fixes (services page on short screens, colours, form field borders, service card cue and state, wrapping lines, form error examples, privacy dialog announcements) were written without tests or checks, at the owner's request. Tests and an accessibility check are still to be run.
+- The accessibility fixes (services page on short screens, colours, form field borders, service card cue and state, wrapping lines, form error examples, privacy dialog announcements) were written without tests or checks, at the owner's request. The automated tests have since been run and pass; an independent accessibility check is still to be run.
 - Google Search Console: verify the domain and submit the sitemap (with the final address), and run the Rich Results Test on the home page.
 - Check on real Safari and iPhone.
 - Studio signature: not tested yet. Check the pull on a real iPhone and a real Android phone, and the shortcut in Edge (Collections uses `Ctrl+Shift+Y`) and in Firefox.

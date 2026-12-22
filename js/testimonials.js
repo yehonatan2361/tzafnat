@@ -2,6 +2,7 @@
    const autoAdvanceDelay = 6000;
    const cardAlignmentTolerance = 4;
    const gestureStartDistance = 10;
+   const dragStepDistance = 60;
    const arrowKeyDirections = { ArrowLeft: "next", ArrowRight: "previous" };
    const track = document.querySelector(".testimonial-track");
    const cards = [...track.querySelectorAll(".testimonial:not(.is-empty)")];
@@ -31,13 +32,20 @@
       return [...cards].reverse().find(card => card.getBoundingClientRect().right > trackStart + cardAlignmentTolerance);
    }
 
-   function moveByCard(direction) {
+   function findCardPosition(direction) {
       const targetCard = findTargetCard(direction);
-      if (!targetCard) return false;
-      track.scrollBy({
-         left: targetCard.getBoundingClientRect().right - getTrackStart(),
-         behavior: isMotionStopped() ? "auto" : "smooth"
-      });
+      if (!targetCard) return null;
+      return track.scrollLeft + targetCard.getBoundingClientRect().right - getTrackStart();
+   }
+
+   function scrollToPosition(position) {
+      track.scrollTo({ left: position, behavior: isMotionStopped() ? "auto" : "smooth" });
+   }
+
+   function moveByCard(direction) {
+      const position = findCardPosition(direction);
+      if (position === null) return false;
+      scrollToPosition(position);
       return true;
    }
 
@@ -99,11 +107,16 @@
       track.addEventListener("pointermove", event => {
          if (dragStart) track.scrollLeft = dragStart.scrollLeft - (event.clientX - dragStart.x);
       });
-      ["pointerup", "pointercancel"].forEach(name => track.addEventListener(name, () => {
-         dragStart = null;
-         endGesture();
-         track.classList.remove("is-dragging");
-      }));
+      ["pointerup", "pointercancel"].forEach(name => track.addEventListener(name, finishMouseDrag));
+   }
+
+   function finishMouseDrag(event) {
+      const distance = dragStart ? event.clientX - dragStart.x : 0;
+      const position = Math.abs(distance) < dragStepDistance ? null : findCardPosition(distance > 0 ? "next" : "previous");
+      dragStart = null;
+      endGesture();
+      track.classList.remove("is-dragging");
+      if (position !== null) scrollToPosition(position);
    }
 
    function setUpArrowKeys() {

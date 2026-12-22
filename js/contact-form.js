@@ -99,6 +99,9 @@
       if (event.target.getAttribute("aria-invalid") === "true") validateField(event.target.id);
    });
    form.addEventListener("input", () => siteAnalytics.trackEvent("form_start"), { once: true });
+   form.addEventListener("focusin", event => {
+      if (event.target.matches("input, textarea")) event.target.scrollIntoView({ block: "nearest" });
+   });
    form.addEventListener("submit", event => {
       event.preventDefault();
       clearStatus();
