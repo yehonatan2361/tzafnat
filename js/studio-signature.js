@@ -6,6 +6,7 @@
    const formFieldSelector = "input, textarea, select, [contenteditable]";
    const pullBlockerSelector = `.cookie-banner, ${formFieldSelector}`;
    const openWindowSelector = "#site-menu:not([hidden]), #a11y-panel:not([hidden]), .statement:not([hidden])";
+   const titleSwipeSelector = "[data-studio-swipe]";
    const closeAnimationMs = 180;
    const pullRules = {
       revealRatio: .06,
@@ -21,7 +22,9 @@
       stripHandoffMs: 300,
       clickSuppressMs: 450,
       stripFollowRate: .4,
-      stripSnapDistancePx: .3
+      stripSnapDistancePx: .3,
+      titleSwipeDistancePx: 60,
+      titleSwipeDirectionRatio: 2
    };
    const stripMarkup = `
 <div class="studio-pull" aria-hidden="true">
@@ -51,6 +54,7 @@
 
    let lastScrollTime = -Infinity;
    let gesture = null;
+   let titleSwipeStart = null;
    let stripElement = null;
    let dialogElement = null;
    let stripHeight = 0;
@@ -246,6 +250,34 @@
       settleStrip();
    }
 
+   function canStartTitleSwipe(event) {
+      return Boolean(event.target.closest(titleSwipeSelector))
+         && !isPageZoomed()
+         && !isSignatureOpen()
+         && !document.querySelector(openWindowSelector)
+         && !hasSelectedText();
+   }
+
+   function beginTitleSwipe(event) {
+      const touch = event.touches[0];
+      titleSwipeStart = canStartTitleSwipe(event) ? { x: touch.clientX, y: touch.clientY } : null;
+   }
+
+   function abortTitleSwipe() {
+      titleSwipeStart = null;
+   }
+
+   function endTitleSwipe(touch) {
+      const start = titleSwipeStart;
+      titleSwipeStart = null;
+      if (!start) return;
+      const sideways = Math.abs(touch.clientX - start.x);
+      const vertical = Math.abs(touch.clientY - start.y);
+      if (sideways < pullRules.titleSwipeDistancePx || sideways < vertical * pullRules.titleSwipeDirectionRatio) return;
+      suppressClicksUntil = performance.now() + pullRules.clickSuppressMs;
+      openSignature(false);
+   }
+
    function createDialog() {
       const dialog = createFromMarkup(dialogMarkup);
       const studioLink = document.querySelector(".studio-link");
@@ -345,8 +377,13 @@
 
    document.addEventListener("touchstart", event => {
       if (!event.touches) return;
-      if (event.touches.length === 1) beginPull(event);
-      else abortPull();
+      if (event.touches.length === 1) {
+         beginPull(event);
+         beginTitleSwipe(event);
+      } else {
+         abortPull();
+         abortTitleSwipe();
+      }
    }, { passive: true });
 
    document.addEventListener("touchmove", event => {
@@ -356,10 +393,15 @@
    }, { passive: true });
 
    document.addEventListener("touchend", event => {
-      if (event.touches && event.touches.length === 0) endPull();
+      if (!event.touches || event.touches.length > 0) return;
+      endPull();
+      endTitleSwipe(event.changedTouches[0]);
    }, { passive: true });
 
-   document.addEventListener("touchcancel", abortPull, { passive: true });
+   document.addEventListener("touchcancel", () => {
+      abortPull();
+      abortTitleSwipe();
+   }, { passive: true });
 
    document.addEventListener("click", event => {
       if (performance.now() >= suppressClicksUntil) return;

@@ -194,3 +194,15 @@ main:has(> .about) {
       padding-bottom: calc(var(--section-padding) + var(--whatsapp-clearance));
    }
 }
+
+.map-preload {
+   position: fixed;
+   inset-block-end: 0;
+   inset-inline-start: 0;
+   z-index: -1;
+   width: min(100vw, 32rem);
+   aspect-ratio: 4 / 3;
+   border: 0;
+   opacity: 0;
+   pointer-events: none;
+}

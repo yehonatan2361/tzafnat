@@ -354,3 +354,14 @@ html.is-studio-pulling {
 @keyframes studio-signature-leave {
    to { opacity: 0; transform: scale(.96); }
 }
+
+[data-studio-swipe] {
+   touch-action: pan-y pinch-zoom;
+}
+
+@media (pointer: coarse) {
+   [data-studio-swipe] {
+      user-select: none;
+      -webkit-user-select: none;
+   }
+}

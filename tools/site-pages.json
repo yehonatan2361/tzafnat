@@ -22,7 +22,7 @@
          "canonicalPath": "/",
          "menuHref": "index.html",
          "pageStylesheets": ["home.css"],
-         "pageScripts": ["testimonials.js"],
+         "pageScripts": ["testimonials.js", "map-preload.js"],
          "hasStructuredData": true,
          "googleSiteVerification": "BzetDx4WwMU9Ked4_56uMy_tl1ujqmhSrByXsRLL8E0"
       },
