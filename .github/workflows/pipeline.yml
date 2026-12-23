@@ -68,4 +68,10 @@ jobs:
            run: node tools/sync-pages.mjs --check
 
          - name: Build the published site
-           run: mkdir -p dist && cp -r *.html css js fonts images favicon.ico robots.txt sitemap.xml dist/
+           run: |
+              build_command=$(sed -n 's/^ *buildCommand: *//p' render.yaml | tr -d '\r')
+              if [[ -z "$build_command" || "$build_command" == [\|\>\'\"]* ]]; then
+                 echo "::error file=render.yaml::buildCommand must be a non-empty, unquoted command on one line"
+                 exit 1
+              fi
+              bash -eo pipefail -c "$build_command"
