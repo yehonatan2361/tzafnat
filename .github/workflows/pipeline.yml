@@ -1,0 +1,77 @@
+name: pipeline
+
+on:
+   pull_request:
+      branches: [dev, main]
+   push:
+      branches: [dev, main]
+
+permissions:
+   contents: read
+
+concurrency:
+   group: pipeline-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pull-request' }}
+   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+   conventions:
+      if: github.event_name == 'pull_request'
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v7
+           with:
+              fetch-depth: 0
+
+         - name: Check the branch name
+           if: github.base_ref == 'dev'
+           env:
+              HEAD_BRANCH: ${{ github.head_ref }}
+           run: |
+              pattern='^(feat|fix|chore|refactor|docs|test|ci|perf|style|build|revert)/[a-z0-9]+(-[a-z0-9]+)*$'
+              if [[ ! "$HEAD_BRANCH" =~ $pattern ]]; then
+                 echo "::error::Branch '$HEAD_BRANCH' must be named <type>/<short-kebab-description>, for example fix/contact-form-spacing"
+                 exit 1
+              fi
+
+         - name: Check the commit subjects
+           env:
+              BASE_SHA: ${{ github.event.pull_request.base.sha }}
+              HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+           run: |
+              pattern='^(feat|fix|chore|refactor|docs|test|ci|perf|style|build|revert)(\([^()]+\))?!?: .+'
+              subjects=$(git log --no-merges --format=%s "$BASE_SHA..$HEAD_SHA" --not origin/main)
+              is_valid=true
+              while IFS= read -r subject; do
+                 if [[ -n "$subject" && ! "$subject" =~ $pattern ]]; then
+                    echo "::error::Commit subject '$subject' is not a Conventional Commit (type(scope): subject)"
+                    is_valid=false
+                 fi
+              done <<< "$subjects"
+              [[ "$is_valid" == true ]]
+
+   checks:
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v7
+
+         - uses: actions/setup-node@v7
+           with:
+              node-version: lts/*
+
+         - name: Check JavaScript syntax
+           run: |
+              for file in js/*.js tools/*.mjs; do
+                 node --check "$file"
+              done
+
+         - name: Check that the generated pages are in sync
+           run: node tools/sync-pages.mjs --check
+
+         - name: Build the published site
+           run: |
+              build_command=$(sed -n 's/^ *buildCommand: *//p' render.yaml | tr -d '\r')
+              if [[ -z "$build_command" || "$build_command" == [\|\>\'\"]* ]]; then
+                 echo "::error file=render.yaml::buildCommand must be a non-empty, unquoted command on one line"
+                 exit 1
+              fi
+              bash -eo pipefail -c "$build_command"
