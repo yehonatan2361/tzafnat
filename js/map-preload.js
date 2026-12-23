@@ -6,8 +6,7 @@
       const response = await fetch(mapPage);
       if (!response.ok) return null;
       const contactPage = new DOMParser().parseFromString(await response.text(), "text/html");
-      const template = contactPage.getElementById("contact-map-template");
-      return template?.content.querySelector("iframe")?.getAttribute("src") ?? null;
+      return contactPage.querySelector("#contact-map iframe")?.getAttribute("src") ?? null;
    }
 
    function createHiddenMap(address) {

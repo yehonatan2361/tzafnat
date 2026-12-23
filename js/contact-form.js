@@ -1,4 +1,4 @@
-(function () {
+function connectContactForm() {
    const form = document.getElementById("contact-form");
    const thanks = document.getElementById("thanks");
    const formStatus = document.getElementById("form-status");
@@ -52,6 +52,7 @@
       thanks.hidden = false;
       thanks.focus();
       siteAnalytics.trackEvent("form_submit_success");
+      form.dispatchEvent(new CustomEvent("contact-form-sent", { bubbles: true }));
    }
 
    async function sendByEmail() {
@@ -109,4 +110,6 @@
       if (invalidFields.length) return document.getElementById(invalidFields[0]).focus();
       sendEnquiry();
    });
-})();
+}
+
+if (document.getElementById("contact-form")) connectContactForm();

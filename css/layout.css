@@ -412,29 +412,14 @@
    font-weight: 600;
 }
 
-.cookie-actions {
-   display: flex;
-   gap: .625rem;
-}
-
-.cookie-accept,
-.cookie-refuse {
+.cookie-accept {
    min-height: 2.75rem;
    padding: .5rem 1.25rem;
-   border-radius: var(--radius-xs);
-   font: 600 1rem var(--font-body);
-}
-
-.cookie-accept {
    border: 0;
+   border-radius: var(--radius-xs);
    background: var(--button-background);
    color: var(--button-text);
-}
-
-.cookie-refuse {
-   border: 2px solid var(--heading);
-   background: var(--page-background);
-   color: var(--heading);
+   font: 600 1rem var(--font-body);
 }
 
 html:has(.cookie-banner:not([hidden])) {

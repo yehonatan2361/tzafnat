@@ -1,0 +1,55 @@
+.contact-dialog {
+   grid-template-columns: minmax(0, 1fr);
+   grid-template-rows: minmax(0, 1fr);
+}
+
+.contact-dialog .statement-box {
+   width: min(40rem, 100%);
+   height: auto;
+   max-height: 100%;
+}
+
+.contact-dialog .statement-body {
+   flex: 0 1 auto;
+   min-height: 0;
+   padding: 1.25rem clamp(1rem, 3vw, 2rem);
+}
+
+.contact-dialog #contact-form {
+   gap: .75rem;
+}
+
+.contact-dialog .field > textarea {
+   min-height: 6rem;
+}
+
+@media (max-width: 600px) {
+   .contact-dialog #contact-form {
+      gap: .5rem;
+   }
+}
+
+@media (max-width: 360px) {
+   .contact-dialog .statement-head h2 {
+      font-size: 1.25rem;
+   }
+}
+
+@media (max-height: 860px) {
+   .contact-dialog .statement-body {
+      padding-block: .75rem;
+   }
+
+   .contact-dialog #contact-form {
+      gap: .5rem;
+   }
+
+   .contact-dialog .field > input {
+      min-height: 2.75rem;
+      padding-block: .5rem;
+   }
+
+   .contact-dialog .field > textarea {
+      min-height: 3rem;
+   }
+}

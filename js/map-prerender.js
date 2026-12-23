@@ -1,8 +1,8 @@
 (function () {
    const prerenderDuration = 6000;
-   const container = document.getElementById("contact-map");
+   const map = document.querySelector("#contact-map .map");
 
-   function prerenderMap(map) {
+   function prerenderMap() {
       const mapRect = map.getBoundingClientRect();
       if (mapRect.top < window.innerHeight) return;
 
@@ -19,15 +19,5 @@
       setTimeout(finishPrerender, prerenderDuration);
    }
 
-   function prerenderAfterPageLoad() {
-      const map = container.querySelector(".map[src]");
-      if (!map) return;
-      mapObserver.disconnect();
-      if (document.readyState === "complete") prerenderMap(map);
-      else window.addEventListener("load", () => prerenderMap(map), { once: true });
-   }
-
-   const mapObserver = new MutationObserver(prerenderAfterPageLoad);
-   mapObserver.observe(container, { childList: true });
-   prerenderAfterPageLoad();
+   window.addEventListener("load", prerenderMap, { once: true });
 })();

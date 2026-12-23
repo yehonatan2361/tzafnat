@@ -1,16 +1,17 @@
 (function () {
    const storageKey = "tzafnat-cookie-consent";
+   const continuedUseEvents = ["click", "wheel", "touchmove", "keydown"];
+   const scrollKeys = [" ", "PageDown", "PageUp", "End", "Home", "ArrowDown", "ArrowUp"];
+   const policyReadingSelector = ".cookie-banner, .statement, [data-open-privacy]";
    const bannerMarkup = `
       <section class="cookie-banner" aria-label="הודעת עוגיות">
-         <p class="cookie-text">אם תאשרו, תוצג באתר מפת Google, ו-Google Analytics ימדוד את השימוש באתר בעזרת עוגיות. Google תוכל להשתמש בנתונים גם לפרסום. <a class="cookie-privacy-link" data-open-privacy>מדיניות פרטיות</a></p>
-         <div class="cookie-actions">
-            <button class="cookie-accept" type="button">אישור</button>
-            <button class="cookie-refuse" type="button">סירוב</button>
-         </div>
+         <p class="cookie-text">המשך השימוש באתר מהווה הסכמה לשימוש בעוגיות, בהתאם ל<a class="cookie-privacy-link" data-open-privacy>מדיניות הפרטיות</a>.</p>
+         <button class="cookie-accept" type="button">הבנתי</button>
       </section>`;
+   const stopMeasurementLabel = "הפסקת המדידה";
+   const resumeMeasurementLabel = "הפעלת המדידה מחדש";
    let banner = null;
-   let bannerOpener = null;
-   let isGranted = false;
+   let currentChoice = null;
    const grantedCallbacks = [];
 
    function readChoice() {
@@ -35,69 +36,96 @@
       const bannerElement = template.content.firstElementChild;
       const privacyHref = document.querySelector(".privacy-link").getAttribute("href");
       bannerElement.querySelector(".cookie-privacy-link").setAttribute("href", privacyHref);
-      bannerElement.querySelector(".cookie-accept").addEventListener("click", () => chooseConsent("granted"));
-      bannerElement.querySelector(".cookie-refuse").addEventListener("click", () => chooseConsent("denied"));
+      bannerElement.querySelector(".cookie-accept").addEventListener("click", () => {
+         chooseConsent("granted");
+         closeBanner();
+      });
       return bannerElement;
    }
 
+   function showBanner() {
+      banner = createBanner();
+      document.body.appendChild(banner);
+   }
+
    function closeBanner() {
-      banner.remove();
+      banner?.remove();
       banner = null;
-      if (bannerOpener) bannerOpener.focus();
-      bannerOpener = null;
    }
 
-   function showBanner(opener = null) {
-      if (!banner) {
-         banner = createBanner();
-         document.body.appendChild(banner);
+   function applyChoice(choice) {
+      currentChoice = choice;
+      stopWatchingContinuedUse();
+      if (choice === "granted") {
+         siteAnalytics.grantConsent();
+         grantedCallbacks.splice(0).forEach(callback => callback());
+      } else {
+         siteAnalytics.revokeConsent();
       }
-      bannerOpener = opener;
-      if (opener) banner.querySelector(".cookie-accept").focus();
-   }
-
-   function grantConsent() {
-      siteAnalytics.grantConsent();
-      isGranted = true;
-      grantedCallbacks.splice(0).forEach(callback => callback());
-   }
-
-   function whenGranted(callback) {
-      if (isGranted) callback();
-      else grantedCallbacks.push(callback);
-   }
-
-   function reloadIfRefusedElsewhere(event) {
-      if (event.persisted && isGranted && readChoice() === "denied") location.reload();
    }
 
    function chooseConsent(choice) {
-      const hasEarlierConsent = isGranted || readChoice() === "granted";
       saveChoice(choice);
-      if (choice === "denied" && hasEarlierConsent) {
-         location.reload();
-         return;
-      }
-      closeBanner();
-      if (choice === "granted") grantConsent();
+      applyChoice(choice);
    }
 
-   function revealCookieSettings(root = document, getBannerOpener = settingsButton => settingsButton) {
-      const settingsButton = root.querySelector("[data-cookie-settings]");
-      if (!settingsButton) return;
-      settingsButton.hidden = false;
-      settingsButton.addEventListener("click", () => showBanner(getBannerOpener(settingsButton)));
+   function whenGranted(callback) {
+      if (currentChoice === "granted") callback();
+      else grantedCallbacks.push(callback);
+   }
+
+   function acceptByContinuedUse(event) {
+      if (event.target.closest?.(policyReadingSelector)) return;
+      if (event.type === "keydown" && !scrollKeys.includes(event.key)) return;
+      chooseConsent("granted");
+   }
+
+   function watchContinuedUse() {
+      continuedUseEvents.forEach(name => document.addEventListener(name, acceptByContinuedUse, { capture: true, passive: true }));
+   }
+
+   function stopWatchingContinuedUse() {
+      continuedUseEvents.forEach(name => document.removeEventListener(name, acceptByContinuedUse, { capture: true }));
+   }
+
+   function revealMeasurementToggle(root = document) {
+      const toggle = root.querySelector("[data-measurement-toggle]");
+      if (!toggle) return;
+
+      function updateLabel() {
+         toggle.textContent = currentChoice === "denied" ? resumeMeasurementLabel : stopMeasurementLabel;
+      }
+
+      toggle.addEventListener("click", () => {
+         chooseConsent(currentChoice === "denied" ? "granted" : "denied");
+         closeBanner();
+         updateLabel();
+      });
+      updateLabel();
+      toggle.hidden = false;
+   }
+
+   function applyChoiceMadeElsewhere(event) {
+      const storedChoice = readChoice();
+      if (!event.persisted || !storedChoice) return;
+      closeBanner();
+      if (storedChoice !== currentChoice) applyChoice(storedChoice);
+   }
+
+   function askForChoice() {
+      showBanner();
+      if (document.body.dataset.page !== "privacy") watchContinuedUse();
    }
 
    function start() {
       if (!siteConfig.googleAnalyticsId) return;
-      revealCookieSettings();
-      const choice = readChoice();
-      if (choice === "granted") grantConsent();
-      else if (choice !== "denied") showBanner();
+      const storedChoice = readChoice();
+      if (storedChoice) applyChoice(storedChoice);
+      else askForChoice();
+      revealMeasurementToggle();
+      window.addEventListener("pageshow", applyChoiceMadeElsewhere);
    }
 
-   window.addEventListener("pageshow", reloadIfRefusedElsewhere);
-   window.siteConsent = { revealCookieSettings, whenGranted };
+   window.siteConsent = { revealMeasurementToggle, whenGranted };
    start();
 })();

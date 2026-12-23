@@ -41,6 +41,11 @@
    function setDialogOpen(isOpen) {
       if (!isOpen) announce("");
       dialog.hidden = !isOpen;
+      const openContactDialog = find(".contact-dialog:not([hidden])");
+      if (openContactDialog) {
+         openContactDialog.inert = isOpen;
+         return;
+      }
       document.body.classList.toggle("is-locked", isOpen);
       setInert(privacyInertSelector, isOpen);
    }
@@ -49,12 +54,6 @@
       if (dialog.hidden) return;
       setDialogOpen(false);
       if (shouldRestoreFocus) opener.focus();
-   }
-
-   function takeOpenerForCookieBanner() {
-      const bannerOpener = opener.closest(".cookie-banner") ? document.querySelector(".privacy-link") : opener;
-      closeDialog(false);
-      return bannerOpener;
    }
 
    function turnHeadingsIntoSubheadings(policyDocument) {
@@ -79,7 +78,7 @@
 
    function showPolicy(nodes) {
       body.replaceChildren(...nodes.map(node => document.importNode(node, true)));
-      if (siteConfig.googleAnalyticsId) siteConsent.revealCookieSettings(body, takeOpenerForCookieBanner);
+      if (siteConfig.googleAnalyticsId) siteConsent.revealMeasurementToggle(body);
    }
 
    function showState(...stateNodes) {
@@ -154,6 +153,8 @@
    });
 
    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !event.defaultPrevented) closeDialog();
+      if (event.key !== "Escape" || event.defaultPrevented || dialog.hidden) return;
+      event.preventDefault();
+      closeDialog();
    });
 })();

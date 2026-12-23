@@ -17,12 +17,12 @@
    "pages": [
       {
          "file": "index.html",
-         "title": "צפנת דוכן – יועצת מס ומנהלת חשבונות בירושלים",
-         "description": "הנהלת חשבונות לחברות, עוסקים מורשים ופטורים. אישי, מקצועי, דיגיטלי – מכל מקום בארץ. פתיחת תיקים חינם.",
+         "title": "צפנת דוכן – יועצת מס ומנהלת חשבונות",
+         "description": "ניסיון של מעל ל־20 שנה כמנהלת חשבונות לחברות, עוסקים מורשים ופטורים, אלווה אתכם להתנהלות קלה בתחילת דרככם העסקית וגם אחרי.",
          "canonicalPath": "/",
          "menuHref": "index.html",
-         "pageStylesheets": ["home.css"],
-         "pageScripts": ["testimonials.js", "map-preload.js"],
+         "pageStylesheets": ["home.css", "contact.css", "contact-dialog.css"],
+         "pageScripts": ["testimonials.js", "map-preload.js", "contact-form.js", "contact-dialog.js"],
          "hasStructuredData": true,
          "googleSiteVerification": "BzetDx4WwMU9Ked4_56uMy_tl1ujqmhSrByXsRLL8E0"
       },
@@ -42,7 +42,7 @@
          "canonicalPath": "/contact",
          "menuHref": "contact.html",
          "pageStylesheets": ["contact.css"],
-         "pageScripts": ["contact-form.js", "contact-form-fit.js", "contact-map.js", "map-prerender.js"]
+         "pageScripts": ["contact-form.js", "contact-form-fit.js", "map-prerender.js"]
       },
       {
          "file": "faq.html",
@@ -56,7 +56,7 @@
       {
          "file": "privacy.html",
          "title": "מדיניות פרטיות | צפנת דוכן",
-         "description": "איזה מידע נאסף בטופס יצירת הקשר, למה הוא משמש והיכן נשמר. מדיניות הפרטיות של צפנת דוכן, יועצת מס בירושלים.",
+         "description": "איזה מידע נאסף בטופס יצירת הקשר, למה הוא משמש והיכן נשמר. מדיניות הפרטיות של צפנת דוכן, יועצת מס.",
          "canonicalPath": "/privacy",
          "menuHref": null,
          "pageStylesheets": ["privacy.css"],
@@ -65,7 +65,7 @@
       {
          "file": "404.html",
          "title": "העמוד לא נמצא | צפנת דוכן",
-         "description": "העמוד שחיפשתם לא נמצא. אפשר לחזור לדף הבית של צפנת דוכן, יועצת מס ומנהלת חשבונות בירושלים.",
+         "description": "העמוד שחיפשתם לא נמצא. אפשר לחזור לדף הבית של צפנת דוכן, יועצת מס ומנהלת חשבונות.",
          "canonicalPath": null,
          "menuHref": null,
          "pageStylesheets": ["privacy.css"],
