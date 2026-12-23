@@ -84,6 +84,7 @@
    --link: color-mix(in srgb, var(--blue-dark) 80%, var(--text));
    --accent: var(--orange);
    --bar-background: var(--blue);
+   --bar-strip-background: var(--blue-dark);
    --bar-text: var(--white);
    --bar-icon: var(--orange);
    --field-border: #6F8FB0;
@@ -127,7 +128,7 @@
    --radius-pill: 50vw;
 
    --header-height: 4.25rem;
-   --contact-bar-height: 6.4375rem;
+   --contact-bar-height: 6.5625rem;
    --tap-size: 2.75rem;
    --whatsapp-clearance: 3.75rem;
    --icon-size: 1.3rem;
@@ -165,7 +166,7 @@
 
 @media (max-width: 480px) {
    :root {
-      --contact-bar-height: 6.1875rem;
+      --contact-bar-height: 6.3125rem;
    }
 }
 
