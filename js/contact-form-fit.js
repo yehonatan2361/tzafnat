@@ -3,7 +3,7 @@
    const messageField = form.elements.message;
    const root = document.documentElement;
    const phoneLayout = matchMedia("(max-width: 800px)");
-   const compactSteps = ["is-compact-contact", "is-tight-form"];
+   const compactSteps = ["is-compact-contact", "is-tight-form", "is-paired-form"];
    const messageMinHeightRem = 3;
    const messageMaxHeightRem = 10;
    const bottomMarginRem = 0.5;

@@ -3,6 +3,9 @@
    const cardAlignmentTolerance = 4;
    const gestureStartDistance = 10;
    const dragStepDistance = 60;
+   const refitDelay = 150;
+   const subpixelTolerancePx = 1;
+   const toggleIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
    const arrowKeyDirections = { ArrowLeft: "next", ArrowRight: "previous" };
    const track = document.querySelector(".testimonial-track");
    const cards = [...track.querySelectorAll(".testimonial:not(.is-empty)")];
@@ -11,13 +14,14 @@
    let isTouching = false;
    let gesture = null;
    let dragStart = null;
+   let refitTimer = null;
 
    function isMotionStopped() {
       return reducedMotion.matches || document.documentElement.classList.contains("a11y-motion");
    }
 
    function isCarouselPaused() {
-      return isPointerHovering || isTouching || track.matches(":focus-visible");
+      return isPointerHovering || isTouching || track.matches(":focus-visible, :has(:focus-visible), :has(.is-expanded)");
    }
 
    function getTrackStart() {
@@ -98,7 +102,7 @@
 
    function setUpMouseDragging() {
       track.addEventListener("pointerdown", event => {
-         if (event.pointerType !== "mouse") return;
+         if (event.pointerType !== "mouse" || event.target.closest("button")) return;
          dragStart = { x: event.clientX, scrollLeft: track.scrollLeft };
          startGesture();
          track.classList.add("is-dragging");
@@ -128,6 +132,62 @@
       });
    }
 
+   function setExpanded(card, isExpanded) {
+      const button = card.querySelector(".testimonial-toggle");
+      const label = isExpanded ? "סגירה" : "קראו עוד";
+      const author = card.querySelector("footer").firstChild.textContent.trim();
+      card.classList.toggle("is-expanded", isExpanded);
+      card.classList.toggle("is-collapsed", !isExpanded);
+      button.setAttribute("aria-expanded", isExpanded);
+      button.setAttribute("aria-label", `${label}, ההמלצה של ${author}`);
+      button.querySelector("span").textContent = label;
+   }
+
+   function toggleByUser(card) {
+      const shouldExpand = !card.classList.contains("is-expanded");
+      setExpanded(card, shouldExpand);
+      if (!shouldExpand) card.scrollIntoView({ block: "nearest", inline: "nearest" });
+   }
+
+   function addToggle(card) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "testimonial-toggle";
+      button.innerHTML = `<span></span>${toggleIcon}`;
+      button.addEventListener("click", () => toggleByUser(card));
+      card.querySelector(".testimonial-text").after(button);
+   }
+
+   function isTextCut(card) {
+      const text = card.querySelector(".testimonial-text");
+      return text.scrollHeight > text.clientHeight + subpixelTolerancePx;
+   }
+
+   function fitTexts() {
+      const expandedCards = cards.filter(card => card.classList.contains("is-expanded"));
+      cards.forEach(card => setExpanded(card, false));
+      const longCards = cards.filter(isTextCut);
+      cards.forEach(card => {
+         card.querySelector(".testimonial-toggle").hidden = !longCards.includes(card);
+      });
+      track.style.setProperty("--collapsed-card-height", `${cards[0].offsetHeight}px`);
+      expandedCards.filter(card => longCards.includes(card)).forEach(card => setExpanded(card, true));
+   }
+
+   function scheduleRefit() {
+      clearTimeout(refitTimer);
+      refitTimer = setTimeout(fitTexts, refitDelay);
+   }
+
+   function setUpReadMore() {
+      cards.forEach(addToggle);
+      fitTexts();
+      document.fonts?.ready.then(fitTexts);
+      addEventListener("resize", scheduleRefit);
+      new MutationObserver(scheduleRefit).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
+   }
+
+   setUpReadMore();
    setUpAutoAdvance();
    setUpSwipeTracking();
    setUpMouseDragging();

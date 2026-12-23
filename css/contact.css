@@ -22,6 +22,7 @@
 
 #contact-form {
    display: grid;
+   grid-template-columns: minmax(0, 1fr);
    gap: 1rem;
    container-type: inline-size;
 }
@@ -298,6 +299,27 @@
 .is-tight-form .submit-row .cta {
    min-height: 2.75rem;
    padding-block: .5rem;
+}
+
+.is-paired-form .contact-hero {
+   padding-block: .375rem;
+}
+
+.is-paired-form .contact-grid {
+   padding-top: .5rem;
+}
+
+.is-paired-form #contact-form {
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   column-gap: .75rem;
+}
+
+.is-paired-form #contact-form > * {
+   grid-column: 1 / -1;
+}
+
+.is-paired-form #contact-form > .field:has(#full-name, #phone) {
+   grid-column: auto;
 }
 
 @media (max-width: 600px) {

@@ -205,13 +205,18 @@ html:not(.a11y-large) .service-card {
    }
 }
 
-@media (min-width: 901px) and (min-height: 501px) and (max-height: 640px) {
+@media (min-width: 901px) and (min-height: 501px) and (max-height: 680px) {
    .services-page .hero {
-      padding-block: .5rem;
+      padding-block: .375rem;
    }
 
    .service-card {
       padding-block: .75rem;
+   }
+
+   .service-card p {
+      margin-top: .5rem;
+      line-height: 1.5;
    }
 }
 

@@ -63,7 +63,7 @@
 }
 
 .testimonial {
-   flex: 0 0 calc((100% - 2rem) / 3 * 1.6);
+   flex: 0 0 calc((100% - 2 * var(--item-gap)) / 3);
    min-height: 11.875rem;
    margin: 0;
    padding: 1.375rem;
@@ -75,25 +75,54 @@
    scroll-snap-align: start;
 }
 
-.testimonial.is-short,
-.testimonial.is-empty {
-   flex-basis: calc((100% - 2rem) / 3);
-}
-
 .testimonial.is-empty {
    border-style: dashed;
 }
 
 .testimonial p {
    margin-bottom: .5rem;
-   font-size: .9375rem;
-   line-height: 1.6;
+   font-size: 1.0625rem;
+   line-height: 1.7;
    text-align: justify;
 }
 
-.testimonial.is-short p {
-   font-size: 1.0625rem;
-   line-height: 1.7;
+.testimonial.is-collapsed .testimonial-text {
+   display: -webkit-box;
+   overflow: hidden;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 6;
+   line-clamp: 6;
+}
+
+.testimonial-track:has(.is-expanded) {
+   align-items: flex-start;
+}
+
+.testimonial-track:has(.is-expanded) .testimonial {
+   min-height: var(--collapsed-card-height);
+}
+
+.testimonial-toggle {
+   display: inline-flex;
+   align-items: center;
+   align-self: flex-start;
+   gap: .3125rem;
+   min-height: var(--tap-size);
+   padding: 0;
+   border: 0;
+   background: none;
+   color: var(--heading);
+   font: 600 1rem/1.4 var(--font-body);
+}
+
+.testimonial-toggle svg {
+   width: 1.125rem;
+   height: 1.125rem;
+   stroke-width: 2.6;
+}
+
+.testimonial-toggle[aria-expanded="true"] svg {
+   rotate: 180deg;
 }
 
 .testimonial footer {
@@ -181,10 +210,71 @@ main:has(> .about) {
    text-align: center;
 }
 
+@media (min-width: 901px) {
+   .hero-inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 4rem;
+      justify-items: start;
+      max-width: var(--content-width);
+   }
+
+   .home-hero h1 {
+      align-self: end;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      text-align: start;
+   }
+
+   .home-hero .hero-lead {
+      margin: 1rem 0 2rem;
+      font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+      text-align: start;
+   }
+
+   .ovals {
+      grid-area: 1 / 2 / 4 / 3;
+      align-self: center;
+      gap: 1.125rem;
+      margin: 0;
+   }
+
+   .ovals a {
+      min-height: clamp(5rem, 7vw, 6.25rem);
+      font-size: clamp(1.5rem, 2vw, 1.75rem);
+   }
+
+   .home-hero .cta {
+      grid-column: 1;
+      align-self: start;
+      min-height: 3.75rem;
+      padding-inline: 2.25rem;
+      font-size: 1.3125rem;
+   }
+
+   .about-box {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 3rem;
+      max-width: none;
+   }
+
+   .about-box p {
+      margin-bottom: 0;
+   }
+
+   .about-box .slogan {
+      grid-column: 1 / -1;
+      margin-top: 0;
+   }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+   .home-hero {
+      padding-block: 3rem;
+   }
+}
+
 @media (max-width: 800px) {
-   .testimonial,
-   .testimonial.is-short,
-   .testimonial.is-empty {
+   .testimonial {
       flex-basis: 88%;
    }
 }
