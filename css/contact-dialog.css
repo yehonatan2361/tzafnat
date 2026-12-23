@@ -16,6 +16,7 @@
 }
 
 .contact-dialog #contact-form {
+   grid-template-columns: minmax(0, 1fr);
    gap: .75rem;
 }
 
