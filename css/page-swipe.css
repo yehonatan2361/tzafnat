@@ -1,0 +1,70 @@
+html {
+   overscroll-behavior-x: none;
+}
+
+[data-swipe] .site-header {
+   view-transition-name: site-header;
+}
+
+[data-swipe] .contact-bar {
+   view-transition-name: contact-bar;
+}
+
+[data-swipe] .whatsapp-button {
+   view-transition-name: whatsapp-button;
+}
+
+::view-transition-group(whatsapp-button) {
+   z-index: 1;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(contact-bar) {
+   z-index: 2;
+}
+
+[data-swipe]::view-transition-old(root),
+[data-swipe]::view-transition-new(root) {
+   animation: 300ms cubic-bezier(.25, .8, .3, 1) both;
+   mix-blend-mode: normal;
+}
+
+[data-swipe="next"]::view-transition-old(root) {
+   animation-name: page-leave-right;
+}
+
+[data-swipe="next"]::view-transition-new(root) {
+   animation-name: page-enter-from-left;
+}
+
+[data-swipe="previous"]::view-transition-old(root) {
+   animation-name: page-leave-left;
+}
+
+[data-swipe="previous"]::view-transition-new(root) {
+   animation-name: page-enter-from-right;
+}
+
+@keyframes page-leave-right {
+   to {
+      transform: translateX(100%);
+   }
+}
+
+@keyframes page-leave-left {
+   to {
+      transform: translateX(-100%);
+   }
+}
+
+@keyframes page-enter-from-left {
+   from {
+      transform: translateX(-100%);
+   }
+}
+
+@keyframes page-enter-from-right {
+   from {
+      transform: translateX(100%);
+   }
+}
