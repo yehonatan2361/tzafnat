@@ -8,7 +8,7 @@
    const toggleIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
    const arrowKeyDirections = { ArrowLeft: "next", ArrowRight: "previous" };
    const track = document.querySelector(".testimonial-track");
-   const cards = [...track.querySelectorAll(".testimonial:not(.is-empty)")];
+   const cards = [...track.querySelectorAll(".testimonial")];
    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
    let isPointerHovering = false;
    let isTouching = false;

@@ -52,8 +52,12 @@
    padding: .25rem .125rem .875rem;
    overflow-x: auto;
    scroll-snap-type: x mandatory;
-   scrollbar-width: thin;
+   scrollbar-width: none;
    cursor: grab;
+}
+
+.testimonial-track::-webkit-scrollbar {
+   display: none;
 }
 
 .testimonial-track.is-dragging {
@@ -73,10 +77,6 @@
    border-radius: var(--radius-lg);
    background: var(--page-background);
    scroll-snap-align: start;
-}
-
-.testimonial.is-empty {
-   border-style: dashed;
 }
 
 .testimonial p {
