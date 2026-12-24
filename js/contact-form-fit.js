@@ -1,10 +1,11 @@
 (function () {
    const form = document.getElementById("contact-form");
    const messageField = form.elements.message;
+   const contactBar = document.querySelector(".contact-bar");
    const root = document.documentElement;
    const phoneLayout = matchMedia("(max-width: 800px)");
-   const compactSteps = ["is-compact-contact", "is-tight-form", "is-paired-form"];
-   const messageMinHeightRem = 3;
+   const compactSteps = ["is-compact-contact", "is-tight-form", "is-dense-form"];
+   const messageMinHeightRem = 2.25;
    const messageMaxHeightRem = 10;
    const bottomMarginRem = 0.5;
    const fitDelay = 150;
@@ -23,24 +24,24 @@
       document.body.classList.remove(...compactSteps);
    }
 
-   function getOverflowBelowScreen(barHeight) {
+   function getOverflowBelowScreen() {
       const formBottom = form.getBoundingClientRect().bottom + scrollY;
-      return formBottom - (innerHeight - barHeight) + remToPixels(bottomMarginRem);
+      return formBottom - (innerHeight - contactBar.offsetHeight) + remToPixels(bottomMarginRem);
    }
 
-   function getOverflowAfterShrinkingMessage(barHeight) {
-      return getOverflowBelowScreen(barHeight) - (messageField.offsetHeight - remToPixels(messageMinHeightRem));
+   function getOverflowAfterShrinkingMessage() {
+      return getOverflowBelowScreen() - (messageField.offsetHeight - remToPixels(messageMinHeightRem));
    }
 
-   function compactUntilFits(barHeight) {
+   function compactUntilFits() {
       for (const step of compactSteps) {
-         if (getOverflowAfterShrinkingMessage(barHeight) <= 0) return;
+         if (getOverflowAfterShrinkingMessage() <= 0) return;
          document.body.classList.add(step);
       }
    }
 
-   function fitMessageHeight(barHeight) {
-      const availableHeight = messageField.offsetHeight - getOverflowBelowScreen(barHeight);
+   function fitMessageHeight() {
+      const availableHeight = messageField.offsetHeight - getOverflowBelowScreen();
       const height = Math.min(remToPixels(messageMaxHeightRem), Math.max(remToPixels(messageMinHeightRem), availableHeight));
       messageField.style.height = `${height}px`;
    }
@@ -48,9 +49,8 @@
    function fitFormToScreen() {
       resetFit();
       if (!shouldFit()) return;
-      const barHeight = document.querySelector(".contact-bar").offsetHeight;
-      compactUntilFits(barHeight);
-      fitMessageHeight(barHeight);
+      compactUntilFits();
+      fitMessageHeight();
    }
 
    function scheduleFit() {

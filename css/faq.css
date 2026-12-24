@@ -3,6 +3,12 @@
    padding-block: var(--section-padding);
 }
 
+@media (min-width: 801px) {
+   .faq {
+      max-width: 52rem;
+   }
+}
+
 .faq details {
    margin-bottom: .75rem;
    border: 1px solid var(--surface-border);

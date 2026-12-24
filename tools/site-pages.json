@@ -6,7 +6,7 @@
    "studioUrl": "https://yehonatan-developer.vercel.app/#/home",
    "stylesheetsBeforePage": ["base.css", "layout.css", "hero.css"],
    "stylesheetsAfterPage": ["accessibility.css", "studio-signature.css"],
-   "blockingScripts": ["accessibility-settings.js"],
+   "blockingScripts": ["accessibility-settings.js", "page-swipe.js"],
    "scripts": ["accessibility-settings.js", "site-config.js", "analytics.js", "consent.js", "nav.js", "accessibility-markup.js", "accessibility-options.js", "accessibility-statement.js", "privacy-dialog.js", "studio-signature.js"],
    "menu": [
       { "href": "index.html", "label": "דף הבית" },
@@ -21,8 +21,8 @@
          "description": "ניסיון של מעל ל־20 שנה כמנהלת חשבונות לחברות, עוסקים מורשים ופטורים, אלווה אתכם להתנהלות קלה בתחילת דרככם העסקית וגם אחרי.",
          "canonicalPath": "/",
          "menuHref": "index.html",
-         "pageStylesheets": ["home.css", "contact.css", "contact-dialog.css"],
-         "pageScripts": ["testimonials.js", "map-preload.js", "contact-form.js", "contact-dialog.js"],
+         "pageStylesheets": ["home.css", "contact.css", "contact-dialog.css", "page-swipe.css"],
+         "pageScripts": ["page-swipe.js", "testimonials.js", "map-preload.js", "contact-form.js", "contact-dialog.js"],
          "hasStructuredData": true,
          "googleSiteVerification": "BzetDx4WwMU9Ked4_56uMy_tl1ujqmhSrByXsRLL8E0"
       },
@@ -32,8 +32,8 @@
          "description": "ליווי מקצועי בהנהלת חשבונות לכל סוג עסק: חברה, עוסק מורשה ועוסק פטור. ניסיון של מעל 20 שנה.",
          "canonicalPath": "/services",
          "menuHref": "services.html",
-         "pageStylesheets": ["services.css"],
-         "pageScripts": ["services.js"]
+         "pageStylesheets": ["services.css", "page-swipe.css"],
+         "pageScripts": ["page-swipe.js", "services.js"]
       },
       {
          "file": "contact.html",
@@ -41,8 +41,8 @@
          "description": "פתיחת תיקים חינם ללקוחות חדשים. השאירו פרטים – הצעת מחיר ללא התחייבות ומענה מהיר תוך 24 שעות.",
          "canonicalPath": "/contact",
          "menuHref": "contact.html",
-         "pageStylesheets": ["contact.css"],
-         "pageScripts": ["contact-form.js", "contact-form-fit.js", "map-prerender.js"]
+         "pageStylesheets": ["contact.css", "page-swipe.css"],
+         "pageScripts": ["page-swipe.js", "contact-form.js", "contact-form-fit.js", "map-prerender.js"]
       },
       {
          "file": "faq.html",
@@ -50,8 +50,8 @@
          "description": "מה ההבדל בין עוסק פטור לעוסק מורשה, איך מתנהל השירות מרחוק, ועוד.",
          "canonicalPath": "/faq",
          "menuHref": "faq.html",
-         "pageStylesheets": ["faq.css"],
-         "pageScripts": ["faq.js"]
+         "pageStylesheets": ["faq.css", "page-swipe.css"],
+         "pageScripts": ["page-swipe.js", "faq.js"]
       },
       {
          "file": "privacy.html",

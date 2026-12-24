@@ -374,6 +374,7 @@ html.a11y-contrast {
    --link: #FFEB3B;
    --accent: #FFEB3B;
    --bar-background: #000;
+   --bar-strip-background: #000;
    --bar-text: #FFF;
    --bar-text-soft: #FFF;
    --field-border: #FFF;
