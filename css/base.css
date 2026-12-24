@@ -66,7 +66,7 @@
    --blue-dark: #1F6AA6;
    --orange: #F07A12;
    --white: #FFFFFF;
-   --whatsapp-green: #1DA851;
+   --whatsapp-green: #25D366;
    --sky-light: #EEF6FD;
    --sky: #BFE0FB;
    --text: #14243B;
@@ -130,7 +130,8 @@
    --header-height: 4.25rem;
    --contact-bar-height: 6.5625rem;
    --tap-size: 2.75rem;
-   --whatsapp-clearance: 3.75rem;
+   --whatsapp-size: 3.375rem;
+   --whatsapp-clearance: calc(var(--whatsapp-size) + 1rem);
    --icon-size: 1.3rem;
    --border-width: 2px;
    --focus-width: 3px;

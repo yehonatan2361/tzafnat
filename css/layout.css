@@ -364,13 +364,32 @@
    inset-inline-end: .5rem;
    bottom: calc(var(--contact-bar-height) + .5rem);
    z-index: var(--z-whatsapp);
-   width: var(--tap-size);
-   height: var(--tap-size);
+   width: var(--whatsapp-size);
+   height: var(--whatsapp-size);
    display: grid;
    place-items: center;
    border-radius: 50%;
    background: var(--whatsapp-green);
    color: var(--white);
+   animation: whatsapp-hop .9s ease-in-out .6s 3;
+}
+
+@keyframes whatsapp-hop {
+   0%, 60%, 100% {
+      transform: none;
+   }
+
+   25% {
+      transform: translateY(-14px);
+   }
+
+   45% {
+      transform: translateY(2px);
+   }
+
+   52% {
+      transform: translateY(-4px);
+   }
 }
 
 .whatsapp-button:hover {
@@ -378,8 +397,8 @@
 }
 
 .whatsapp-button svg {
-   width: 1.6rem;
-   height: 1.6rem;
+   width: 1.9625rem;
+   height: 1.9625rem;
    fill: currentColor;
    stroke: none;
 }
@@ -440,4 +459,5 @@ html:has(.cookie-banner:not([hidden])) {
 
 html:has(.cookie-banner:not([hidden])) .whatsapp-button {
    visibility: hidden;
+   animation: none;
 }
