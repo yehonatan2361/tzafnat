@@ -28,11 +28,11 @@
       return settings;
    }
 
-   function readSettings() {
+   function readSettings(fallbackSettings = createDefaultSettings()) {
       try {
          return normalizeSettings(JSON.parse(localStorage.getItem(storageKey)));
       } catch {
-         return createDefaultSettings();
+         return fallbackSettings;
       }
    }
 

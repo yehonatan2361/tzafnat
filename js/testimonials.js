@@ -47,6 +47,7 @@
    }
 
    function moveByCard(direction) {
+      if (direction === "next" && isTrackAtEnd()) return false;
       const position = findCardPosition(direction);
       if (position === null) return false;
       scrollToPosition(position);
@@ -59,7 +60,7 @@
 
    function advanceAutomatically() {
       if (isCarouselPaused() || isMotionStopped() || document.hidden || !track.offsetParent) return;
-      if (isTrackAtEnd() || !moveByCard("next")) track.scrollTo({ left: 0, behavior: "smooth" });
+      if (!moveByCard("next")) track.scrollTo({ left: 0, behavior: "smooth" });
    }
 
    function startGesture() {
@@ -115,7 +116,8 @@
    }
 
    function finishMouseDrag(event) {
-      const distance = dragStart ? event.clientX - dragStart.x : 0;
+      if (!dragStart) return;
+      const distance = event.clientX - dragStart.x;
       const position = Math.abs(distance) < dragStepDistance ? null : findCardPosition(distance > 0 ? "next" : "previous");
       dragStart = null;
       endGesture();
@@ -126,7 +128,7 @@
    function setUpArrowKeys() {
       track.addEventListener("keydown", event => {
          const direction = arrowKeyDirections[event.key];
-         if (!direction) return;
+         if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
          event.preventDefault();
          if (moveByCard(direction)) siteAnalytics.trackEvent("testimonial_swipe", { direction });
       });

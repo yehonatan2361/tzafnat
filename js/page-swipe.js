@@ -8,7 +8,7 @@
    const boundaryNudgeDuration = 260;
    const zoomTolerance = 0.01;
    const ignoredSelector = ".testimonial-track, input, textarea, select, iframe";
-   const typedFieldSelector = "main input:not([type='hidden'], [type='checkbox']), main textarea";
+   const typedFieldSelector = ":is(main, .contact-dialog) input:not([type='hidden'], [type='checkbox']), :is(main, .contact-dialog) textarea";
    const root = document.documentElement;
    const isAppleBrowser = navigator.vendor.includes("Apple");
    const canAnimatePageChange = "onpagereveal" in window && !isAppleBrowser;

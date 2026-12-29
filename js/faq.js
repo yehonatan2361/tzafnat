@@ -1,5 +1,5 @@
 (function () {
-   const contactBarClearance = 12;
+   const bottomClearance = 12;
    const header = document.querySelector(".site-header");
    const contactBar = document.querySelector(".contact-bar");
 
@@ -7,9 +7,10 @@
       return matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-motion");
    }
 
-   function scrollAnswerAboveContactBar(item) {
+   function scrollAnswerAboveBottomObstacle(item) {
       const itemRect = item.getBoundingClientRect();
-      const hiddenHeight = itemRect.bottom - (contactBar.getBoundingClientRect().top - contactBarClearance);
+      const bottomObstacle = document.querySelector(".cookie-banner") ?? contactBar;
+      const hiddenHeight = itemRect.bottom - (bottomObstacle.getBoundingClientRect().top - bottomClearance);
       const scrollableUntilHeader = Math.max(itemRect.top - header.getBoundingClientRect().bottom, 0);
       const distance = Math.min(hiddenHeight, scrollableUntilHeader);
       if (distance <= 0) return;
@@ -21,7 +22,7 @@
       if (item.open) return;
       siteAnalytics.trackEvent("faq_open", { question: summary.querySelector("h2").textContent.trim() });
       item.addEventListener("toggle", () => {
-         if (item.open) scrollAnswerAboveContactBar(item);
+         if (item.open) scrollAnswerAboveBottomObstacle(item);
       }, { once: true });
    }));
 })();

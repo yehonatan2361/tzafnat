@@ -48,6 +48,7 @@ function connectContactForm() {
 
    function showThanks() {
       clearStatus();
+      form.reset();
       form.hidden = true;
       thanks.hidden = false;
       thanks.focus();
@@ -65,7 +66,7 @@ function connectContactForm() {
             method: "POST",
             body: formData,
             headers: { Accept: "application/json" },
-            signal: AbortSignal.timeout(sendTimeoutMilliseconds)
+            signal: AbortSignal.timeout?.(sendTimeoutMilliseconds)
          });
          const result = await response.json().catch(() => null);
          isSent = response.ok && result?.success === true;

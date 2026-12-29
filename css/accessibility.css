@@ -306,13 +306,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-   * {
+   *,
+   ::before,
+   ::after {
       animation: none !important;
       transition: none !important;
    }
 }
 
-.a11y-motion * {
+.a11y-motion *,
+.a11y-motion *::before,
+.a11y-motion *::after {
    animation: none !important;
    transition: none !important;
 }

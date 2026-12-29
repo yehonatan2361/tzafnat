@@ -31,7 +31,7 @@
    let returnTimer = null;
 
    async function fetchFormNodes() {
-      const response = await fetch(opener.href, { signal: AbortSignal.timeout(fetchTimeoutMilliseconds) });
+      const response = await fetch(opener.href, { signal: AbortSignal.timeout?.(fetchTimeoutMilliseconds) });
       if (!response.ok) throw new Error(`Contact page request failed with status ${response.status}`);
       const contactPage = new DOMParser().parseFromString(await response.text(), "text/html");
       const form = find("#contact-form", contactPage);
@@ -96,7 +96,7 @@
          location.href = opener.href;
          return;
       }
-      if (!dialog.hidden) return;
+      if (!dialog.hidden || document.body.classList.contains("is-locked")) return;
       announcer.textContent = "";
       if (!body.hasChildNodes()) renderForm(nodes);
       setDialogOpen(true);
