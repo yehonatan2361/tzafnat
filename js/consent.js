@@ -53,6 +53,13 @@
       banner = null;
    }
 
+   function updateMeasurementLabels() {
+      const label = currentChoice === "denied" ? resumeMeasurementLabel : stopMeasurementLabel;
+      document.querySelectorAll("[data-measurement-toggle]").forEach(toggle => {
+         toggle.textContent = label;
+      });
+   }
+
    function applyChoice(choice) {
       currentChoice = choice;
       stopWatchingContinuedUse();
@@ -62,6 +69,7 @@
       } else {
          siteAnalytics.revokeConsent();
       }
+      updateMeasurementLabels();
    }
 
    function chooseConsent(choice) {
@@ -76,7 +84,7 @@
 
    function acceptByContinuedUse(event) {
       if (event.target.closest?.(policyReadingSelector)) return;
-      if (event.type === "keydown" && !scrollKeys.includes(event.key)) return;
+      if (event.type === "keydown" && (!scrollKeys.includes(event.key) || event.target.matches?.("input, textarea"))) return;
       chooseConsent("granted");
    }
 
@@ -92,16 +100,11 @@
       const toggle = root.querySelector("[data-measurement-toggle]");
       if (!toggle) return;
 
-      function updateLabel() {
-         toggle.textContent = currentChoice === "denied" ? resumeMeasurementLabel : stopMeasurementLabel;
-      }
-
       toggle.addEventListener("click", () => {
          chooseConsent(currentChoice === "denied" ? "granted" : "denied");
          closeBanner();
-         updateLabel();
       });
-      updateLabel();
+      updateMeasurementLabels();
       toggle.hidden = false;
    }
 

@@ -53,7 +53,9 @@
    function closeDialog(shouldRestoreFocus = true) {
       if (dialog.hidden) return;
       setDialogOpen(false);
-      if (shouldRestoreFocus) opener.focus();
+      if (!shouldRestoreFocus) return;
+      const isOpenerVisible = opener.getClientRects().length > 0;
+      (isOpenerVisible ? opener : find(".privacy-link")).focus();
    }
 
    function turnHeadingsIntoSubheadings(policyDocument) {
@@ -66,7 +68,7 @@
 
    async function loadPolicyNodes(href) {
       if (policyNodes) return policyNodes;
-      const response = await fetch(href, { signal: AbortSignal.timeout(fetchTimeoutMilliseconds) });
+      const response = await fetch(href, { signal: AbortSignal.timeout?.(fetchTimeoutMilliseconds) });
       if (!response.ok) throw new Error(`Privacy policy request failed with status ${response.status}`);
       const policyDocument = new DOMParser().parseFromString(await response.text(), "text/html");
       const prose = find(".prose", policyDocument);

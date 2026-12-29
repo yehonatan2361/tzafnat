@@ -3,6 +3,7 @@
    const { button, panel, find, findAll, setInert } = accessibilityInterface;
    const settingsStore = accessibilitySettings;
    let settings = settingsStore.read();
+   let shouldCancelTouchEnd = false;
 
    function renderSettings() {
       settingsStore.apply(settings);
@@ -64,10 +65,25 @@
    });
 
    document.addEventListener("pointerdown", event => {
-      if (!panel.hidden && !event.target.closest(".a11y-panel, .a11y-button")) closePanel();
+      const isOutsidePanel = !panel.hidden && !event.target.closest(".a11y-panel, .a11y-button");
+      shouldCancelTouchEnd = isOutsidePanel && event.pointerType !== "mouse";
+      if (isOutsidePanel) closePanel();
+   });
+   document.addEventListener("touchend", event => {
+      if (shouldCancelTouchEnd && event.cancelable) event.preventDefault();
+      shouldCancelTouchEnd = false;
+   }, { passive: false });
+   document.addEventListener("touchcancel", () => {
+      shouldCancelTouchEnd = false;
    });
    document.addEventListener("keydown", event => {
       if (event.key === "Escape" && !event.defaultPrevented && !panel.hidden) closePanel();
+   });
+
+   window.addEventListener("pageshow", event => {
+      if (!event.persisted) return;
+      settings = settingsStore.read(settings);
+      renderSettings();
    });
 
    window.accessibilityOptions = {

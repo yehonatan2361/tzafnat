@@ -1,0 +1,9 @@
+{
+   "trailingSlash": false,
+   "rewrites": [
+      { "source": "/services", "destination": "/services.html" },
+      { "source": "/contact", "destination": "/contact.html" },
+      { "source": "/faq", "destination": "/faq.html" },
+      { "source": "/privacy", "destination": "/privacy.html" }
+   ]
+}

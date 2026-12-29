@@ -18,7 +18,6 @@
 
    let dialogElement = null;
    let closeTimer = 0;
-   let previousLockState = null;
 
    function createFromMarkup(markup) {
       const template = document.createElement("template");
@@ -80,16 +79,14 @@
       clearTimeout(closeTimer);
       dialog.classList.remove("is-closing");
       showSignatureImage(dialog);
-      if (previousLockState === null) previousLockState = document.body.classList.contains("is-locked");
       document.body.classList.add("is-locked");
       dialog.showModal();
    }
 
    function releaseSignature() {
-      if (dialogElement.open || previousLockState === null) return;
+      if (dialogElement.open) return;
       dialogElement.querySelector(".studio-signature-image")?.remove();
-      document.body.classList.toggle("is-locked", previousLockState);
-      previousLockState = null;
+      document.body.classList.toggle("is-locked", Boolean(document.querySelector(".statement:not([hidden])")));
    }
 
    function closeSignatureNow() {
