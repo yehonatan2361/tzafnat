@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צפנת דוכן – יועצת מס ומנהלת חשבונות בירושלים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700&family=Rubik:wght@500;600;700&family=Varela+Round&display=swap">
+<style>
+   :root {
+      --blue: #2479BE;
+      --blue-dark: #1F6AA6;
+      --orange: #F07A12;
+      --white: #FFFFFF;
+      --sky-light: #EEF6FD;
+      --sky: #BFE0FB;
+      --text: #14243B;
+      --red: #D62828;
+      --font-heading: "Rubik", sans-serif;
+      --font-body: "Assistant", sans-serif;
+      --font-name: "Frank Ruhl Libre", serif;
+      --font-round: "Varela Round", sans-serif;
+      --header-height: 4.25rem;
+      --footer-height: 3rem;
+      --triangles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104'%3E%3Cg fill='%23fff'%3E%3Cpath d='M60 0l30 52H30z' opacity='.1'/%3E%3Cpath d='M0 52l30 52H-30zM120 52l30 52H90z' opacity='.07'/%3E%3Cpath d='M60 60l25 44H35z' opacity='.13'/%3E%3C/g%3E%3C/svg%3E");
+      --tz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='152'%3E%3Cg fill='%23BFE0FB' font-family='Varela Round,Arial,sans-serif'%3E%3Ctext x='10' y='24' font-size='17' transform='rotate(-3 10 24)'%3ETz%3C/text%3E%3Ctext x='66' y='17' font-size='18' transform='rotate(-10 66 17)'%3ETz%3C/text%3E%3Ctext x='125' y='28' font-size='14' transform='rotate(4 125 28)'%3ETz%3C/text%3E%3Ctext x='38' y='60' font-size='16' transform='rotate(-6 38 60)'%3ETz%3C/text%3E%3Ctext x='97' y='54' font-size='15' transform='rotate(-4 97 54)'%3ETz%3C/text%3E%3Ctext x='151' y='68' font-size='14' transform='rotate(18 151 68)'%3ETz%3C/text%3E%3Ctext x='12' y='98' font-size='19' transform='rotate(3 12 98)'%3ETz%3C/text%3E%3Ctext x='69' y='94' font-size='14' transform='rotate(-5 69 94)'%3ETz%3C/text%3E%3Ctext x='120' y='112' font-size='20' transform='rotate(-8 120 112)'%3ETz%3C/text%3E%3Ctext x='41' y='137' font-size='14' transform='rotate(5 41 137)'%3ETz%3C/text%3E%3Ctext x='95' y='139' font-size='14' transform='rotate(16 95 139)'%3ETz%3C/text%3E%3Ctext x='155' y='136' font-size='14' transform='rotate(4 155 136)'%3ETz%3C/text%3E%3C/g%3E%3C/svg%3E");
+   }
+
+   * { box-sizing: border-box; }
+   [hidden] { display: none !important; }
+   body {
+      margin: 0;
+      padding: var(--header-height) 0 var(--footer-height);
+      background: var(--white);
+      color: var(--text);
+      font: 1.0625rem/1.6 var(--font-body);
+   }
+   body.is-locked { overflow: hidden; }
+   h1, h2, h3, p { margin: 0; }
+   h1, h2, h3 { font-family: var(--font-heading); text-align: center; line-height: 1.25; }
+   h2 { color: var(--blue-dark); }
+   a { color: var(--blue-dark); }
+   button { font: inherit; color: inherit; cursor: pointer; }
+   svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+   :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+   .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+   .tz { background: var(--white) var(--tz); }
+
+   .skip-link { position: fixed; top: -5rem; right: 1rem; z-index: 60; padding: .5rem 1rem; background: var(--white); }
+   .skip-link:focus { top: .5rem; }
+
+   .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 40;
+      height: var(--header-height);
+      display: grid; place-items: center;
+      background: var(--blue); color: var(--white);
+      box-shadow: 0 2px 8px rgb(20 36 59 / .25);
+   }
+   .brand { color: inherit; text-decoration: none; text-align: center; line-height: 1.25; }
+   .brand strong { display: block; font: 700 min(1.4rem, 7.2vw)/1.2 var(--font-name); }
+   .brand span { font: min(1rem, 5.5vw)/1.2 var(--font-round); letter-spacing: .04em; }
+   .menu-toggle {
+      position: absolute; left: clamp(.75rem, 4vw, 3rem); top: 50%; translate: 0 -50%;
+      width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+      background: none; border: 0; border-radius: 6px;
+   }
+   .menu-toggle svg { width: 1.75rem; height: 1.75rem; }
+   .menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+   .menu-toggle[aria-expanded="true"] { background: rgb(255 255 255 / .15); }
+   .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+   .site-menu {
+      position: absolute; top: 100%; left: clamp(.75rem, 4vw, 3rem); width: 17rem;
+      padding: .4rem; background: var(--white); border-radius: 0 0 10px 10px;
+      box-shadow: 0 10px 28px rgb(20 36 59 / .3);
+   }
+   .site-menu a, .site-menu button {
+      display: block; width: 100%; padding: .7rem 1rem;
+      border: 0; border-right: 4px solid transparent; border-radius: 6px;
+      background: none; color: var(--text); text-align: right; text-decoration: none; font-weight: 600;
+   }
+   .site-menu a:hover, .site-menu button:hover { background: var(--sky-light); }
+   .site-menu a[aria-current] { border-color: var(--orange); background: var(--sky-light); color: var(--blue-dark); }
+
+   .site-footer {
+      position: fixed; inset: auto 0 0; z-index: 30; height: var(--footer-height);
+      display: flex; justify-content: center; align-items: center; gap: clamp(.8rem, 4vw, 2rem);
+      background: var(--blue); color: var(--white); box-shadow: 0 -2px 8px rgb(20 36 59 / .2);
+   }
+   .site-footer a { display: flex; align-items: center; gap: .45rem; color: inherit; text-decoration: none; font-weight: 700; font-size: min(3.7vw, 1.0625rem); white-space: nowrap; }
+   .site-footer svg { color: var(--orange); }
+
+   .hero { background: var(--blue) var(--triangles); color: var(--white); text-align: center; padding: 2.25rem 1.25rem; }
+   .hero h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); }
+   .cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+      padding: .7rem 1.6rem; border: 0; border-radius: 6px;
+      background: var(--orange); color: var(--white);
+      font: 600 1.1rem/1.3 var(--font-heading); text-decoration: none;
+   }
+   .cta:hover { filter: brightness(.94); }
+   .cta svg { stroke-width: 3.5; }
+
+   .home-hero { padding-block: 3.25rem; }
+   .home-hero p { margin: .9rem 0 1.6rem; font-size: 1.2rem; }
+   .ovals { display: grid; gap: .9rem; width: min(28rem, 100%); margin: 0 auto 1.6rem; }
+   .ovals a {
+      padding: .85rem; border: 2px solid rgb(255 255 255 / .45); border-radius: 50vw;
+      background: rgb(255 255 255 / .14); color: var(--white);
+      font: 600 1.15rem/1.4 var(--font-heading); text-decoration: none;
+   }
+   .ovals a:hover { background: rgb(255 255 255 / .26); }
+
+   .testimonials { background: var(--sky-light); padding-block: 3rem; }
+   .testimonial-track { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; cursor: grab; }
+   .testimonial-track.is-dragging { cursor: grabbing; user-select: none; }
+   .testimonial {
+      flex: 0 0 min(34rem, 86%); margin: 0; padding: 1.4rem; display: flex; flex-direction: column; gap: .6rem;
+      background: var(--white); border: 2px solid #CFE3F4; border-radius: 10px; text-align: justify; font-size: 1rem;
+   }
+   .testimonial.is-short { flex-basis: min(22rem, 86%); }
+   .testimonial.is-empty { flex-basis: min(22rem, 86%); border-style: dashed; }
+   .testimonial footer { margin-top: auto; padding-top: .6rem; text-align: right; color: var(--blue-dark); font-weight: 700; }
+   .testimonial small { display: block; color: var(--text); font-weight: 400; }
+
+   .about { position: relative; overflow: hidden; padding-block: 3rem 4rem; }
+   .about::before, .about::after { content: ""; position: absolute; width: 8rem; height: 8rem; background: #DCECFB; }
+   .about::before { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+   .about::after { bottom: 0; right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+   .about h2 { font-size: 2rem; margin-bottom: 1rem; }
+   .about-box { position: relative; z-index: 1; max-width: 50rem; margin: auto; padding: 1.8rem; border-radius: 18px; background: var(--sky-light); text-align: justify; font-size: 1.1rem; }
+   .slogan { text-align: center; color: var(--blue-dark); font: 600 1.35rem/1.5 var(--font-heading); }
+
+   .services-page { min-height: calc(100dvh - var(--header-height) - var(--footer-height)); display: flex; flex-direction: column; }
+   .services-page .hero { padding-block: 1rem; }
+   .services-page .cta { margin-top: .6rem; padding: .45rem 1.2rem; font-size: 1rem; }
+   .services-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding-block: 1.75rem; }
+   .service-cell { position: relative; display: flex; }
+   .service-card {
+      width: 100%; display: flex; flex-direction: column; justify-content: center; gap: .6rem;
+      padding: 1.5rem; border: 2px solid #CFE3F4; border-radius: 12px; background: var(--sky-light);
+      text-align: justify; cursor: pointer; transition: transform .25s, box-shadow .25s;
+   }
+   .service-card h2 { text-align: right; font-size: 1.6rem; }
+   .service-card h2 button { padding: 0; border: 0; background: none; font: inherit; }
+   .service-card.is-selected { position: relative; z-index: 2; border-color: var(--orange); box-shadow: 0 14px 34px rgb(20 36 59 / .28); transform: translateY(-10px) scale(1.03); }
+
+   .contact-hero { padding-block: 2rem; }
+   .contact-hero h1 { color: var(--orange); }
+   .contact-hero .line-two { font-size: 1.25rem; }
+   .contact-hero .line-three { font-size: 1rem; }
+   .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; padding-block: 2.5rem; align-items: start; }
+   .field { margin-bottom: .9rem; }
+   .field label { display: block; font-weight: 700; line-height: 1.5; }
+   .required { color: var(--red); }
+   .field input, .field textarea { display: block; width: 100%; padding: .6rem .7rem; border: 2px solid #A9CBE8; border-radius: 0; background: var(--white); color: var(--text); font: inherit; }
+   .field textarea { height: 7.5rem; resize: vertical; }
+   .field [aria-invalid="true"] { border-color: var(--red); }
+   .error { color: var(--red); font-size: .95rem; }
+   .fee-note { font-size: .9rem; }
+   .consent { display: flex; align-items: center; gap: .6rem; margin-top: .3rem; }
+   .consent input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--blue); }
+   .promises { display: flex; justify-content: center; gap: 1.2rem; margin: .7rem 0; padding: 0; list-style: none; white-space: nowrap; font-weight: 700; font-size: min(3.5vw, 1rem); }
+   .promises li::before { content: "•"; color: var(--orange); margin-left: .35rem; }
+   .submit-row { text-align: center; }
+   .thanks { padding: 3rem 1.5rem; border: 2px solid #CFE3F4; background: var(--sky-light); }
+   .details { display: grid; gap: .8rem; }
+   .detail { display: flex; align-items: center; gap: 1rem; padding: .8rem 1.1rem; border: 1px solid #CFE3F4; border-radius: 16px; background: var(--sky-light); color: var(--text); text-decoration: none; line-height: 1.4; }
+   .detail svg { color: var(--blue-dark); }
+   .detail small { display: block; }
+   .contact-grid > *, .details > *, .detail span { min-width: 0; overflow-wrap: anywhere; }
+   .map { width: 100%; height: 19rem; border: 1px solid #CFE3F4; border-radius: 16px; background: var(--sky-light); }
+
+   .faq { max-width: 50rem; padding-block: 2.25rem; }
+   .faq details { margin-bottom: .7rem; border: 2px solid #CFE3F4; border-radius: 10px; background: var(--sky-light); }
+   .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.1rem; cursor: pointer; list-style: none; }
+   .faq summary::-webkit-details-marker { display: none; }
+   .faq summary h2 { color: var(--text); font-size: 1.1rem; text-align: right; }
+   .faq summary svg { width: 1.8rem; height: 1.8rem; padding: .35rem; border-radius: 50%; background: var(--blue); color: var(--white); stroke-width: 3; transition: rotate .2s; }
+   .faq details[open] summary svg { rotate: 45deg; background: var(--orange); }
+   .faq details p { padding: 0 1.1rem 1.1rem; text-align: justify; }
+   .faq-cta { text-align: center; margin-top: 1.75rem; }
+   .legal-note { margin-top: 6rem; padding: .8rem; border-right: 4px solid var(--orange); background: var(--sky-light); white-space: nowrap; font-size: min(3.1vw, 1rem); }
+
+   .privacy { max-width: 50rem; padding-block: 2.25rem; }
+   .prose { padding: 1.5rem; background: var(--sky-light); border-radius: 12px; }
+   .prose h2 { font-size: 1.2rem; margin: 1.1rem 0 .3rem; }
+   .prose mark { background: #FFE3C7; color: var(--text); }
+
+   .a11y-tab {
+      position: fixed; left: 0; top: 50%; z-index: 35; width: 14px; height: 4rem; padding: 0; overflow: hidden;
+      display: grid; place-items: center; border: 0; border-radius: 0 8px 8px 0;
+      background: var(--blue-dark); color: var(--white); box-shadow: 0 2px 8px rgb(20 36 59 / .35);
+      touch-action: none; transition: width .2s;
+   }
+   .a11y-tab::before { content: ""; width: 5px; height: 1.6rem; border-inline: 2px solid rgb(255 255 255 / .75); }
+   .a11y-tab svg { display: none; width: 1.9rem; height: 1.9rem; }
+   .a11y-tab:is(:hover, :focus-visible, .is-touched) { width: 3rem; }
+   .a11y-tab:is(:hover, :focus-visible, .is-touched)::before { display: none; }
+   .a11y-tab:is(:hover, :focus-visible, .is-touched) svg { display: block; }
+   .a11y-panel { position: fixed; inset: 0 auto 0 0; z-index: 50; width: min(21rem, 88vw); overflow-y: auto; background: var(--white); box-shadow: 4px 0 24px rgb(20 36 59 / .35); }
+   .panel-head { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-height); padding: .6rem 1rem; background: var(--blue-dark); color: var(--white); }
+   .panel-head h2 { display: flex; align-items: center; gap: .5rem; color: inherit; font-size: 1.2rem; }
+   .close { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 0; border-radius: 8px; background: rgb(255 255 255 / .16); color: inherit; }
+   .panel-body { padding: .9rem; text-align: center; }
+   .text-size { display: flex; align-items: center; justify-content: space-between; padding: .4rem; border: 2px solid #CFE3F4; border-radius: 10px; }
+   .text-size button { min-width: 2.75rem; height: 2.75rem; border: 0; border-radius: 6px; background: var(--sky-light); font-weight: 700; }
+   .a11y-options { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .6rem 0 1rem; }
+   .a11y-options button { min-height: 4.75rem; display: grid; place-items: center; align-content: center; gap: .25rem; border: 2px solid #CFE3F4; border-radius: 10px; background: var(--white); font-weight: 600; font-size: .95rem; }
+   .a11y-options svg { color: var(--blue-dark); }
+   .a11y-options [aria-pressed="true"] { border-color: var(--orange); background: var(--sky-light); }
+   .reset { width: 100%; padding: .7rem; border: 0; border-radius: 8px; background: var(--text); color: var(--white); font-weight: 700; }
+   .text-link { margin-top: .8rem; padding: .4rem; border: 0; background: none; color: var(--blue-dark); text-decoration: underline; font-weight: 600; }
+
+   .statement { position: fixed; inset: var(--header-height) 0 0; z-index: 38; padding: 1rem; display: grid; place-items: center; }
+   .statement-box { width: min(52rem, 100%); height: 100%; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: var(--white); box-shadow: 0 8px 30px rgb(20 36 59 / .3); }
+   .statement-head { position: relative; flex: none; display: grid; place-items: center; min-height: 3.5rem; background: var(--blue); color: var(--white); }
+   .statement-head h2 { color: inherit; font-size: 1.3rem; }
+   .statement-head .close { position: absolute; left: .4rem; }
+   .statement-body { overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.5rem; }
+   .statement-body h3 { color: var(--blue-dark); margin: 1.1rem 0 .3rem; }
+
+   @media (max-width: 800px) {
+      .hero { padding: 1.5rem 1.25rem; }
+      .home-hero { padding-block: 2.25rem; }
+      .services-page .hero { padding-block: .6rem; }
+      .services-page .cta { margin-top: .35rem; padding-block: .3rem; font-size: .95rem; }
+      .services-page .wrap { width: calc(100% - 2.5rem); }
+      .services-grid { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); gap: .7rem; padding-block: .9rem; }
+      .service-card { padding: .6rem 1rem; gap: .2rem; font-size: clamp(.82rem, 2vh, 1rem); line-height: 1.5; }
+      .service-card h2 { font-size: 1.2rem; }
+      .service-card .more { display: none; }
+      .service-card.is-selected { position: absolute; inset: auto 0; min-height: 100%; transform: none; }
+      .service-card.is-selected .more { display: block; }
+      .service-cell:nth-child(1) .is-selected { top: 0; }
+      .service-cell:nth-child(2) .is-selected { top: 50%; transform: translateY(-50%); }
+      .service-cell:nth-child(3) .is-selected { bottom: 0; }
+      .contact-hero { padding-block: .7rem; }
+      .contact-hero .line-two { font-size: 1.05rem; line-height: 1.4; }
+      .contact-hero .line-three { font-size: .9rem; line-height: 1.4; }
+      .contact-grid { grid-template-columns: 1fr; gap: 1.25rem; padding-block: .8rem; }
+      .field { margin-bottom: .35rem; }
+      .field input { padding-block: .3rem; }
+      .field textarea { height: 3.6rem; }
+      .promises { margin: .4rem 0; gap: .8rem; }
+      .contact-grid .cta { padding-block: .5rem; }
+   }
+
+   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+   .a11y-motion * { transition: none !important; }
+   .a11y-large .promises { flex-direction: column; align-items: center; gap: .2rem; }
+   .a11y-large .legal-note { white-space: normal; }
+   .a11y-large :is(.promises, .legal-note) { font-size: 1rem; }
+   .a11y-gray { filter: grayscale(1); }
+   .a11y-links :is(a, button) { text-decoration: underline !important; outline: 2px solid var(--orange); outline-offset: 2px; }
+   .a11y-font { --font-heading: Arial, sans-serif; --font-body: Arial, sans-serif; --font-name: Arial, sans-serif; --font-round: Arial, sans-serif; }
+   .a11y-focus :focus { outline: 5px solid var(--orange) !important; outline-offset: 3px; box-shadow: 0 0 0 10px var(--text) !important; }
+   .a11y-cursor, .a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M6 3v36l10-9 7 15 7-3-7-15h14z' fill='%23000' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") 6 3, auto !important; }
+   .a11y-contrast { --blue: #000; --blue-dark: #FFEB3B; --orange: #FFEB3B; --white: #FFF; --sky-light: #000; --text: #FFF; --red: #FF9A9A; --tz: none; --triangles: none; }
+   .a11y-contrast :is(body, .tz, .testimonial, .site-menu, .a11y-panel, .statement-box, .a11y-options button, input, textarea) { background: #000; color: #FFF; }
+   .a11y-contrast :is(.cta, .a11y-tab, .panel-head, .reset, .faq details[open] summary svg) { background: #FFEB3B; color: #000; }
+   .a11y-contrast :is(.site-header, .site-footer) { border-block: 2px solid #FFF; }
+   .a11y-contrast .about::before, .a11y-contrast .about::after { display: none; }
+   .a11y-contrast .prose mark { background: #FFEB3B; color: #000; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">דלג לתוכן</a>
+
+<header class="site-header">
+   <a class="brand" href="#home">
+      <strong>צפנת דוכן – יועצת מס</strong>
+      <span lang="en">Tzafnat Duchan</span>
+   </a>
+   <button class="menu-toggle" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="site-menu">
+      <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+   </button>
+   <nav class="site-menu" id="site-menu" aria-label="ניווט ראשי" hidden>
+      <a href="#home">דף הבית</a>
+      <a href="#services">שירותי הנה״ח</a>
+      <a href="#faq">שאלות ותשובות</a>
+      <a href="#contact">יצירת קשר</a>
+      <button type="button" id="menu-accessibility">נגישות</button>
+   </nav>
+</header>
+
+<main id="main" tabindex="-1">
+   <div data-page="home">
+      <section class="hero home-hero">
+         <h1>שירותי הנהלת חשבונות</h1>
+         <p>אישי, מקצועי, דיגיטלי, מכל מקום בארץ</p>
+         <div class="ovals">
+            <a href="#services-company">חברה</a>
+            <a href="#services-licensed">עוסק מורשה</a>
+            <a href="#services-exempt">עוסק פטור</a>
+         </div>
+         <a class="cta" href="#contact">פתיחת תיקים חינם
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>
+         </a>
+      </section>
+
+      <section class="testimonials" aria-label="המלצות">
+         <div class="wrap">
+            <div class="testimonial-track" tabindex="0" role="group" aria-label="המלצות של לקוחות">
+               <blockquote class="testimonial">
+                  <p>אני שמח להמליץ בחום וביטחון על צפנת, אשר ההיכרות שלי איתה רבת שנים. הכרתי את צפנת בתחילת דרכה כמנהלת חשבונות צעירה, כשעבדה במשך כמה שנים במשרד רואה החשבון שלי והייתה אחראית על הטיפול השוטף בתיק שלי.</p>
+                  <p>לאורך כל שנות ההיכרות והעבודה המשותפת התרשמתי ממנה כאשת מקצוע מצוינת, יסודית, אחראית ומסורה, בעלת ידע מקצועי רחב, סדר וארגון, ויכולת לתת מענה מהיר ומדויק לכל צורך שעולה.</p>
+                  <p>מעבר למקצועיות, היא תמיד הפגינה יחס אישי, אדיבות, סבלנות, אמינות, יושר רב וזמינות, והעניקה לי תחושת ביטחון מלאה בכל הקשור לטיפול בענייניי הכספיים והחשבונאיים.</p>
+                  <p>אני בטוח שכל לקוח שיבחר להפקיד בידיה את הטיפול החשבונאי שלו יזכה לשירות מקצועי, אישי ואיכותי ברמה הגבוהה ביותר.</p>
+                  <p>אני ממליץ עליה מכל הלב ובטוח בהצלחתה בדרכה העצמאית החדשה.</p>
+                  <footer>כהן גקי</footer>
+               </blockquote>
+               <blockquote class="testimonial is-short">
+                  <p>צפנת דוכן עבדה במשרדי מעל 10 שנים, החל משנת 2010. צפנת עובדת מסורה ומקצועית. יש לה ידע במיסים ודיני עבודה. היא נעימת הליכות והייתי מרוצה מעבודתה.</p>
+                  <footer>יחיאל אזולאי<small>רואה חשבון</small></footer>
+               </blockquote>
+               <div class="testimonial is-empty" aria-hidden="true"></div>
+               <div class="testimonial is-empty" aria-hidden="true"></div>
+            </div>
+         </div>
+      </section>
+
+      <section class="about tz">
+         <div class="wrap">
+            <h2>קצת עליי</h2>
+            <div class="about-box">
+               <p>היי, אני צפנת, נשואה ואמא ל־6 מבורכים, עובדת מעל ל־20 שנה כמנהלת חשבונות לחברות, עוסקים מורשים ופטורים, יועצת מס וחשבת שכר, דייקנית ומסודרת. אלווה אתכם להתנהלות קלה בתחילת דרככם העסקית וגם אחרי. אני מביאה איתי את הרצון העז לעשות כל דבר הכי טוב שאפשר – הפרפקציוניזם שלי לטובת העסק שלכם.</p>
+               <p class="slogan">העסק שלכם = האחריות שלי</p>
+            </div>
+         </div>
+      </section>
+   </div>
+
+   <div data-page="services" class="services-page tz" hidden>
+      <section class="hero">
+         <h1>שירותי הנהלת חשבונות</h1>
+         <a class="cta" href="#contact">פתיחת תיקים חינם
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>
+         </a>
+      </section>
+      <div class="services-grid wrap">
+         <div class="service-cell">
+            <article class="service-card" data-service="company">
+               <h2><button type="button" aria-pressed="false">חברה</button></h2>
+               <p>כבעל חברה אתה יודע כמה חשובה הנה״ח חזקה ויסודית מאחוריך. אנחנו מתמחים בשירותי הנהלת חשבונות, התאמות ספקים, לקוחות, עובדים, חברות הביטוח ובנקים.</p>
+               <p class="more">בלי עיגולי פינות, כל פעולה עוברת בקרה, וכל תנועה שאינה מובנת תובא לידיעתך ולבדיקתך. כן, גם את הבנקים אנחנו בודקים.</p>
+            </article>
+         </div>
+         <div class="service-cell">
+            <article class="service-card" data-service="licensed">
+               <h2><button type="button" aria-pressed="false">עוסק מורשה</button></h2>
+               <p>אם אתה עוסק מורשה שחייב בהנהלת חשבונות חד־צדדית או בהנהלת חשבונות כפולה, וכן אם אתה מעסיק עובדים או שעדיין לא, אצלנו תקבל שירות מקצועי, יסודי ומדויק.</p>
+               <p class="more">ליווי והסבר על ההתנהלות בעסק החדש או הוותיק, לפי צורך. בכל ההיבטים הקשורים לניהול ספרי החשבון ודרכי עבודה לארגון יעיל של המסמכים ולדיווח עקבי ומסודר מול רשויות המס.</p>
+            </article>
+         </div>
+         <div class="service-cell">
+            <article class="service-card" data-service="exempt">
+               <h2><button type="button" aria-pressed="false">עוסק פטור</button></h2>
+               <p>כעוסק פטור, בין אם זו הפעם הראשונה בעולם המושגים החשבונאיים ובין אם לא, אנחנו כאן בכדי לעזור, להסביר, ללמד, לתמוך וללוות, כדי שתוכל להתמקד בפיתוח העסק שלך.</p>
+               <p class="more">אדאג שהדברים יהיו פשוטים לך. <a href="#contact">צור איתי קשר</a> וביחד נעבוד כדי שהעסק יוכל לגדול ולהתפתח.</p>
+            </article>
+         </div>
+      </div>
+   </div>
+
+   <div data-page="contact" class="tz" hidden>
+      <section class="hero contact-hero">
+         <h1>פתיחת תיקים חינם</h1>
+         <p class="line-two">ללקוחות חדשים של המשרד</p>
+         <p class="line-three">במע״מ מס הכנסה וביטוח לאומי</p>
+      </section>
+      <div class="contact-grid wrap">
+         <div>
+            <form id="contact-form" novalidate>
+               <div class="field">
+                  <label for="full-name">שם <span class="required" aria-hidden="true">*</span></label>
+                  <input id="full-name" name="name" autocomplete="name" required aria-describedby="full-name-error">
+                  <div class="error" id="full-name-error" role="alert"></div>
+               </div>
+               <div class="field">
+                  <label for="phone">טלפון <span class="required" aria-hidden="true">*</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error">
+                  <div class="error" id="phone-error" role="alert"></div>
+               </div>
+               <div class="field">
+                  <label for="email">אימייל <span class="required" aria-hidden="true">*</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                  <div class="error" id="email-error" role="alert"></div>
+               </div>
+               <div class="field">
+                  <label for="message">כיצד נוכל לעזור?</label>
+                  <textarea id="message" name="message"></textarea>
+               </div>
+               <p class="fee-note">* כל אגרה, באם תידרש, תושת על הלקוח.</p>
+               <div class="consent">
+                  <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+                  <label for="consent">קראתי ואני מסכים/ה ל<a href="#privacy">מדיניות הפרטיות</a> <span class="required" aria-hidden="true">*</span></label>
+               </div>
+               <div class="error" id="consent-error" role="alert"></div>
+               <ul class="promises">
+                  <li>הצעת מחיר ללא התחייבות</li>
+                  <li>מענה מהיר תוך 24 שעות</li>
+               </ul>
+               <div class="submit-row"><button class="cta" type="submit">שליחה</button></div>
+            </form>
+            <div class="thanks" id="thanks" tabindex="-1" hidden>
+               <h2>תודה על הפנייה!</h2>
+            </div>
+         </div>
+         <div class="details">
+            <a class="detail" href="tel:+972508858483">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-phone"/></svg>
+               <span><small>טלפון</small><bdi dir="ltr">050-8858483</bdi></span>
+            </a>
+            <a class="detail" href="mailto:tzafnatduchan@gmail.com">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-mail"/></svg>
+               <span><small>אי־מייל</small>tzafnatduchan@gmail.com</span>
+            </a>
+            <div class="detail">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+               <span><small>כתובת</small>אברהם שטרן 39, ירושלים</span>
+            </div>
+            <div class="detail">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+               <span><small>שעות פעילות</small>א׳–ה׳ <bdi dir="ltr">9:00–17:00</bdi></span>
+            </div>
+            <iframe class="map" loading="lazy" title="מפת Google של הכתובת אברהם שטרן 39, ירושלים" src="https://www.google.com/maps?q=%D7%90%D7%91%D7%A8%D7%94%D7%9D%20%D7%A9%D7%98%D7%A8%D7%9F%2039%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D&amp;hl=he&amp;z=16&amp;output=embed"></iframe>
+         </div>
+      </div>
+   </div>
+
+   <div data-page="faq" class="tz" hidden>
+      <section class="hero"><h1>שאלות נפוצות</h1></section>
+      <div class="faq wrap">
+         <details open>
+            <summary><h2>מי הוא עוסק פטור?</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+            <p>עוסק פטור הוא עוסק שמחזור ההכנסות שלו בשנה לא עובר את סכום ה־120,000 ₪ (יש להתעדכן כל שנה בסכום המדויק), למעט עוסקים מסוימים שאינם יכולים להיות עוסק פטור. עוסק פטור מדווח אחת לשנה את מחזור עסקאותיו. הוא אינו גובה מלקוחותיו מע״מ ואינו מזדכה על התשומות (המע״מ ששילם).</p>
+         </details>
+         <details>
+            <summary><h2>מי הוא עוסק מורשה?</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+            <p>עוסק שמחזור עסקאותיו גבוה מ־120,000 ₪ (יש להתעדכן כל שנה בסכום המדויק), או שנכלל בעוסקים שאינם יכולים להיות עוסקים פטורים. עוסק מורשה גובה מלקוחותיו מע״מ ומעביר את סכום הגבייה בקיזוז המע״מ ששילם על הוצאותיו למע״מ פעם בחודש או חודשיים.</p>
+         </details>
+         <details>
+            <summary><h2>העסקת עובדים – תלושים</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+            <p>אנחנו מבצעים גם חישובי שכר, הפקת תלושים וכל מה שקשור בשכר העובדים.</p>
+         </details>
+         <details>
+            <summary><h2>דוחות אישיים והצהרת הון</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+            <p>אנחנו גם עורכים דוחות אישיים והצהרת הון.</p>
+         </details>
+         <details>
+            <summary><h2>כבעל חברה, איך אוכל להגיש את הדוחות הכספיים?</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+            <p>אנחנו מספקים לך עזרה גם בבחירת רואה החשבון שיגיש את הדוחות הכספיים, אנחנו נתנהל ישירות מול רואה החשבון בהעברת הנתונים והמסמכים עד השלמת ועריכת הדוחות הכספיים.</p>
+         </details>
+         <details>
+            <summary><h2>איך מתנהל השירות שלנו?</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary>
+            <p>השירות שאנחנו נותנים מתקדם וטכנולוגי, כך שאתם יכולים בכל מקום בארץ להעביר אלינו את המסמכים במהלך כל החודש בוואטסאפ או מייל.</p>
+         </details>
+         <div class="faq-cta">
+            <a class="cta" href="#contact">פתיחת תיקים חינם
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7"/></svg>
+            </a>
+         </div>
+         <p class="legal-note">דף זה נועד לתת הסבר בסיסי ואינו מהווה תחליף לייעוץ מקצועי</p>
+      </div>
+   </div>
+
+   <div data-page="privacy" class="tz" hidden>
+      <section class="hero"><h1>מדיניות פרטיות</h1></section>
+      <div class="privacy wrap">
+         <div class="prose">
+            <h2>איזה מידע נאסף</h2>
+            <p>שם, טלפון, אימייל ותוכן הפנייה מהטופס.</p>
+            <h2>לאיזו מטרה</h2>
+            <p>חזרה לפונה ומתן מענה לפנייה בלבד. המידע לא יימסר לצד שלישי לצורכי שיווק.</p>
+            <h2>היכן המידע נשמר ולכמה זמן</h2>
+            <p><mark>[להשלמה: שירות קבלת הפניות ומשך השמירה]</mark></p>
+            <h2>עיון, תיקון ומחיקה</h2>
+            <p>אפשר לבקש לעיין במידע, לתקן אותו או למחוק אותו: <a href="mailto:tzafnatduchan@gmail.com">tzafnatduchan@gmail.com</a></p>
+            <h2>עוגיות וכלי מדידה</h2>
+            <p><mark>[להשלמה: רשימת הכלים שיותקנו ותאריך עדכון]</mark></p>
+         </div>
+      </div>
+   </div>
+</main>
+
+<footer class="site-footer">
+   <a href="tel:+972508858483">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon-phone" d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.900.7 2.800a2 2 0 01-.5 2.100L8.100 9.900a16 16 0 006 6l1.300-1.300a2 2 0 012.100-.4c.9.300 1.800.600 2.800.700a2 2 0 011.700 2z"/></svg>
+      <bdi dir="ltr">050-8858483</bdi>
+   </a>
+   <a href="mailto:tzafnatduchan@gmail.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon-mail" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+      tzafnatduchan@gmail.com
+   </a>
+</footer>
+
+<button class="a11y-tab" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11y-panel">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.500"/><path d="M4 8.500l8 1.500 8-1.500M12 10v5M12 15l-3.500 7M12 15l3.500 7"/></svg>
+</button>
+
+<aside class="a11y-panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-title" hidden>
+   <div class="panel-head">
+      <h2 id="a11y-title">נגישות</h2>
+      <button class="close" type="button" aria-label="סגירת תפריט הנגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+   </div>
+   <div class="panel-body">
+      <div class="text-size">
+         <button type="button" data-step="-1" aria-label="הקטנת טקסט">א-</button>
+         <span aria-live="polite">גודל טקסט: <b id="text-size-label">רגיל</b></span>
+         <button type="button" data-step="1" aria-label="הגדלת טקסט">א+</button>
+      </div>
+      <div class="a11y-options">
+         <button type="button" data-option="contrast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/></svg>ניגודיות גבוהה</button>
+         <button type="button" data-option="gray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12h9"/></svg>גווני אפור</button>
+         <button type="button" data-option="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 006 0l4-4a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-4 4a4 4 0 006 6l1-1"/></svg>הדגשת קישורים</button>
+         <button type="button" data-option="font"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l7-16 7 16M8 14h8"/></svg>גופן קריא</button>
+         <button type="button" data-option="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-width="4"/></svg>עצירת אנימציות</button>
+         <button type="button" data-option="focus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" stroke-dasharray="3 3"/><path d="M9 9h6v6H9z"/></svg>הדגשת פוקוס</button>
+         <button type="button" data-option="cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v16l4-4 3 6 2-1-3-6h6z" fill="currentColor"/></svg>סמן עכבר גדול</button>
+      </div>
+      <button class="reset" type="button">איפוס הגדרות נגישות</button>
+      <button class="text-link" type="button" id="open-statement">הצהרת נגישות</button>
+   </div>
+</aside>
+
+<div class="statement tz" id="statement" hidden>
+   <div class="statement-box" role="dialog" aria-labelledby="statement-title">
+      <div class="statement-head">
+         <h2 id="statement-title">הצהרת נגישות</h2>
+         <button class="close" type="button" aria-label="סגירת הצהרת הנגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div class="statement-body" tabindex="0">
+         <p>אנו רואים חשיבות רבה במתן שירות שוויוני לכלל הלקוחות, ופועלים כדי שהאתר יהיה נגיש לאנשים עם מוגבלות.</p>
+         <h3>רמת הנגישות</h3>
+         <p>האתר הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ולתקן הישראלי ת״י 5568 ברמה AA.</p>
+         <h3>התאמות שבוצעו באתר</h3>
+         <ul>
+            <li>ניווט מלא באמצעות המקלדת, עם סימון ברור של הרכיב הנבחר.</li>
+            <li>תמיכה בקוראי מסך: מבנה כותרות תקין, תוויות לשדות הטופס ותיאור טקסטואלי לאייקונים.</li>
+            <li>ניגודיות צבעים מתאימה והתאמה מלאה לטלפון.</li>
+            <li>תפריט נגישות, שנפתח מהלשונית בצד שמאל של המסך או מתפריט 3 הפסים: הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא, עצירת אנימציות, הדגשת פוקוס וסמן עכבר גדול.</li>
+         </ul>
+         <h3>רכיבים חיצוניים</h3>
+         <p>המפה בעמוד יצירת הקשר מוטמעת משירות Google Maps, ונגישותה תלויה בשירות זה.</p>
+         <h3>נתקלתם בבעיה?</h3>
+         <p>אם נתקלתם בקושי בגלישה באתר, נשמח לשמוע ולתקן.</p>
+         <p><b>איש קשר לנושא נגישות:</b> צפנת דוכן</p>
+         <p><b>טלפון:</b> <a href="tel:+972508858483"><bdi dir="ltr">050-8858483</bdi></a></p>
+         <p><b>אימייל:</b> <a href="mailto:tzafnatduchan@gmail.com">tzafnatduchan@gmail.com</a></p>
+         <p><small>ההצהרה עודכנה לאחרונה בתאריך 16.12.2026.</small></p>
+      </div>
+   </div>
+</div>
+
+<script>
+   const find = (selector, root = document) => root.querySelector(selector);
+   const findAll = (selector, root = document) => [...root.querySelectorAll(selector)];
+   const root = document.documentElement;
+
+   const menuToggle = find(".menu-toggle");
+   const menu = find("#site-menu");
+   const panel = find("#a11y-panel");
+   const tab = find(".a11y-tab");
+   const statement = find("#statement");
+
+   function setMenuOpen(isOpen) {
+      menu.hidden = !isOpen;
+      menuToggle.setAttribute("aria-expanded", isOpen);
+   }
+
+   function setPanelOpen(isOpen) {
+      panel.hidden = !isOpen;
+      tab.setAttribute("aria-expanded", isOpen);
+      tab.classList.remove("is-touched");
+      if (isOpen) {
+         setMenuOpen(false);
+         find(".close", panel).focus();
+      }
+   }
+
+   function setStatementOpen(isOpen) {
+      statement.hidden = !isOpen;
+      document.body.classList.toggle("is-locked", isOpen);
+      [find("main"), find(".site-footer"), tab].forEach(element => { element.inert = isOpen; });
+      if (isOpen) {
+         setPanelOpen(false);
+         find(".close", statement).focus();
+      }
+   }
+
+   function selectService(serviceName) {
+      findAll(".service-card").forEach(card => {
+         const isSelected = card.dataset.service === serviceName;
+         card.classList.toggle("is-selected", isSelected);
+         find("button", card).setAttribute("aria-pressed", isSelected);
+      });
+   }
+
+   function showPage() {
+      const [requestedPage, serviceName] = location.hash.slice(1).split("-");
+      if (requestedPage === "main") return;
+      const pageName = find(`[data-page="${requestedPage}"]`) ? requestedPage : "home";
+      findAll("[data-page]").forEach(page => { page.hidden = page.dataset.page !== pageName; });
+      findAll("a", menu).forEach(link => {
+         if (link.hash === `#${pageName}`) link.setAttribute("aria-current", "page");
+         else link.removeAttribute("aria-current");
+      });
+      selectService(serviceName);
+      setMenuOpen(false);
+      if (!statement.hidden) setStatementOpen(false);
+      scrollTo(0, 0);
+   }
+
+   addEventListener("hashchange", showPage);
+   menuToggle.addEventListener("click", () => setMenuOpen(menu.hidden));
+   find("#menu-accessibility").addEventListener("click", () => setPanelOpen(true));
+   menu.addEventListener("click", event => { if (event.target.closest("a")) setMenuOpen(false); });
+   document.addEventListener("click", event => {
+      if (!event.target.closest(".site-header")) setMenuOpen(false);
+   });
+   document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (!menu.hidden) { setMenuOpen(false); menuToggle.focus(); }
+      else if (!panel.hidden) { setPanelOpen(false); tab.focus(); }
+      else if (!statement.hidden) { setStatementOpen(false); tab.focus(); }
+   });
+
+   findAll(".service-card").forEach(card => card.addEventListener("click", event => {
+      if (event.target.closest("a")) return;
+      selectService(card.classList.contains("is-selected") ? null : card.dataset.service);
+   }));
+
+   const track = find(".testimonial-track");
+   const cards = findAll(".testimonial", track);
+   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+   let isCarouselPaused = false;
+   let dragStart = null;
+
+   function advanceTestimonials() {
+      const isMotionOff = reducedMotion.matches || root.classList.contains("a11y-motion");
+      if (isCarouselPaused || isMotionOff || !track.offsetParent) return;
+      const isAtEnd = Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 4;
+      if (isAtEnd) return track.scrollTo({ left: 0, behavior: "smooth" });
+      const trackEdge = track.getBoundingClientRect().right;
+      const nextCard = cards.find(card => card.getBoundingClientRect().right < trackEdge - 4);
+      if (nextCard) track.scrollBy({ left: nextCard.getBoundingClientRect().right - trackEdge, behavior: "smooth" });
+   }
+
+   setInterval(advanceTestimonials, 6000);
+   ["pointerenter", "touchstart", "focus"].forEach(name => track.addEventListener(name, () => { isCarouselPaused = true; }, { passive: true }));
+   ["pointerleave", "touchend", "blur"].forEach(name => track.addEventListener(name, () => { isCarouselPaused = false; }));
+   track.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse") return;
+      dragStart = { x: event.clientX, scrollLeft: track.scrollLeft };
+      track.classList.add("is-dragging");
+      track.setPointerCapture(event.pointerId);
+   });
+   track.addEventListener("pointermove", event => {
+      if (dragStart) track.scrollLeft = dragStart.scrollLeft - (event.clientX - dragStart.x);
+   });
+   ["pointerup", "pointercancel"].forEach(name => track.addEventListener(name, () => {
+      dragStart = null;
+      track.classList.remove("is-dragging");
+   }));
+
+   const form = find("#contact-form");
+   const validators = {
+      "full-name": input => input.value.trim() ? "" : "נא למלא שם",
+      phone: input => /^(\+972|0)\d{8,9}$/.test(input.value.replace(/[\s-]/g, "")) ? "" : "נא למלא מספר טלפון תקין",
+      email: input => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(input.value) ? "" : "נא למלא כתובת אימייל תקינה",
+      consent: input => input.checked ? "" : "יש לאשר את מדיניות הפרטיות"
+   };
+
+   function validateField(fieldId) {
+      const input = find(`#${fieldId}`);
+      const message = validators[fieldId](input);
+      input.setAttribute("aria-invalid", Boolean(message));
+      find(`#${fieldId}-error`).textContent = message;
+      return !message;
+   }
+
+   form.addEventListener("input", event => {
+      if (event.target.getAttribute("aria-invalid") === "true") validateField(event.target.id);
+   });
+   form.addEventListener("submit", event => {
+      event.preventDefault();
+      const invalidFields = Object.keys(validators).filter(fieldId => !validateField(fieldId));
+      if (invalidFields.length) return find(`#${invalidFields[0]}`).focus();
+      form.hidden = true;
+      find("#thanks").hidden = false;
+      find("#thanks").focus();
+   });
+
+   const storageKey = "tzafnat-accessibility";
+   const textSizes = [{ label: "רגיל", scale: "100%" }, { label: "גדול", scale: "115%" }, { label: "גדול מאוד", scale: "130%" }, { label: "הכי גדול", scale: "150%" }];
+   const defaultSettings = { textSize: 0, options: [], tabTop: null };
+   let settings = { ...defaultSettings, ...readSavedSettings() };
+
+   function readSavedSettings() {
+      try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { return {}; }
+   }
+
+   function saveSettings() {
+      try { localStorage.setItem(storageKey, JSON.stringify(settings)); } catch { return; }
+   }
+
+   function applySettings() {
+      root.style.fontSize = textSizes[settings.textSize].scale;
+      root.classList.toggle("a11y-large", settings.textSize > 0);
+      find("#text-size-label").textContent = textSizes[settings.textSize].label;
+      findAll("[data-option]").forEach(button => {
+         const isActive = settings.options.includes(button.dataset.option);
+         button.setAttribute("aria-pressed", isActive);
+         root.classList.toggle(`a11y-${button.dataset.option}`, isActive);
+      });
+      tab.style.top = settings.tabTop === null ? "" : `${Math.min(Math.max(settings.tabTop, 80), innerHeight - 130)}px`;
+      saveSettings();
+   }
+
+   findAll("[data-step]").forEach(button => button.addEventListener("click", () => {
+      settings.textSize = Math.min(Math.max(settings.textSize + Number(button.dataset.step), 0), textSizes.length - 1);
+      applySettings();
+   }));
+   findAll("[data-option]").forEach(button => button.addEventListener("click", () => {
+      const option = button.dataset.option;
+      settings.options = settings.options.includes(option) ? settings.options.filter(name => name !== option) : [...settings.options, option];
+      applySettings();
+   }));
+   find(".reset").addEventListener("click", () => { settings = { ...defaultSettings }; applySettings(); });
+   find(".close", panel).addEventListener("click", () => { setPanelOpen(false); tab.focus(); });
+   find("#open-statement").addEventListener("click", () => setStatementOpen(true));
+   find(".close", statement).addEventListener("click", () => { setStatementOpen(false); tab.focus(); });
+   statement.addEventListener("click", event => { if (event.target === statement) setStatementOpen(false); });
+
+   let tabDrag = null;
+   tab.addEventListener("pointerdown", event => {
+      tabDrag = { x: event.clientX, y: event.clientY, top: tab.offsetTop, hasMoved: false };
+      tab.classList.add("is-touched");
+      tab.setPointerCapture(event.pointerId);
+   });
+   tab.addEventListener("pointermove", event => {
+      if (!tabDrag) return;
+      const verticalMove = event.clientY - tabDrag.y;
+      if (Math.abs(verticalMove) > 6) {
+         tabDrag.hasMoved = true;
+         settings.tabTop = tabDrag.top + verticalMove;
+         applySettings();
+      }
+   });
+   tab.addEventListener("pointerup", event => {
+      const isPulledRight = event.clientX - tabDrag.x > 30;
+      const wasMoved = tabDrag.hasMoved;
+      tabDrag = null;
+      tab.classList.remove("is-touched");
+      tab.dataset.skipClick = wasMoved && !isPulledRight ? "yes" : "";
+      if (isPulledRight) setPanelOpen(true);
+   });
+   tab.addEventListener("click", () => {
+      if (!tab.dataset.skipClick) setPanelOpen(true);
+      tab.dataset.skipClick = "";
+   });
+
+   applySettings();
+   showPage();
+</script>
+</body>
+</html>
