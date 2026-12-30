@@ -7,6 +7,7 @@
       { label: "הכי גדול", scale: "150%" }
    ];
    const optionNames = ["contrast", "gray", "links", "font", "motion", "focus", "cursor"];
+   let unsavedSettings = null;
 
    function createDefaultSettings() {
       return { textSize: 0, options: [] };
@@ -29,6 +30,7 @@
    }
 
    function readSettings(fallbackSettings = createDefaultSettings()) {
+      if (unsavedSettings) return unsavedSettings;
       try {
          return normalizeSettings(JSON.parse(localStorage.getItem(storageKey)));
       } catch {
@@ -39,8 +41,9 @@
    function saveSettings(settings) {
       try {
          localStorage.setItem(storageKey, JSON.stringify(settings));
+         unsavedSettings = null;
       } catch {
-         return;
+         unsavedSettings = settings;
       }
    }
 

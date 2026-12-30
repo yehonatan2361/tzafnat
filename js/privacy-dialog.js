@@ -55,7 +55,8 @@
       setDialogOpen(false);
       if (!shouldRestoreFocus) return;
       const isOpenerVisible = opener.getClientRects().length > 0;
-      (isOpenerVisible ? opener : find(".privacy-link")).focus();
+      const fallbackTarget = find(".contact-dialog:not([hidden]) #thanks") ?? find(".privacy-link");
+      (isOpenerVisible ? opener : fallbackTarget).focus();
    }
 
    function turnHeadingsIntoSubheadings(policyDocument) {
